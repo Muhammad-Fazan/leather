@@ -9,7 +9,6 @@ import 'package:flutter/widgets.dart';
 
 html.VideoElement? _video;
 String? _viewType;
-String? _blobUrl;
 
 /// Creates the banner <video> and registers it. Call [loadBannerVideo] after
 /// the view is in the tree so the browser can decode frames.
@@ -33,24 +32,13 @@ void mountBannerVideo() {
   _viewType = viewType;
 }
 
-/// Pulls the whole 12s file into a blob so scroll seeks do not depend on
-/// network buffering. Scroll down moves time forward, scroll up moves it back.
+/// Points the banner at the real video file. Hosting serves byte ranges, so
+/// the first frame can play before the whole file has downloaded.
 Future<void> loadBannerVideo(String asset) async {
   final video = _video;
   if (video == null) return;
 
-  final src = ui_web.assetManager.getAssetUrl(asset);
-  try {
-    final request = await html.HttpRequest.request(src, responseType: 'blob');
-    final raw = request.response;
-    final blob = raw is html.Blob
-        ? html.Blob([raw], 'video/mp4')
-        : html.Blob([raw], 'video/mp4');
-    _blobUrl = html.Url.createObjectUrlFromBlob(blob);
-    video.src = _blobUrl!;
-  } catch (_) {
-    video.src = src;
-  }
+  video.src = ui_web.assetManager.getAssetUrl(asset);
 
   if (video.readyState >= 2) {
     video.pause();
@@ -73,6 +61,7 @@ Future<void> loadBannerVideo(String asset) async {
     await sub.cancel();
   }
   video.pause();
+  video.currentTime = 0;
 }
 
 void seekBannerVideo(double seconds) {
@@ -107,11 +96,6 @@ void disposeBannerVideo() {
     video.removeAttribute('src');
     video.load();
   }
-  final blobUrl = _blobUrl;
-  if (blobUrl != null) {
-    html.Url.revokeObjectUrl(blobUrl);
-  }
   _video = null;
   _viewType = null;
-  _blobUrl = null;
 }
