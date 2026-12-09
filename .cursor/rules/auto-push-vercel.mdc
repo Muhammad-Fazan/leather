@@ -1,0 +1,13 @@
+---
+description: After project changes, push to GitHub and deploy the site to Vercel without asking.
+alwaysApply: true
+---
+
+# Ship without asking
+
+When a change to this project is finished, push it and put it live. Do not ask first.
+
+- Commit the change and push to `origin` on `main` (`https://github.com/Muhammad-Fazan/leather`).
+- If the change affects the website, rebuild the Flutter web app and deploy that build to the Vercel project `leather` in production (`https://leather-teal.vercel.app`).
+- Skip the deploy only when the change cannot show up on the site, such as this rules file.
+- Do not force-push. Do not commit secrets.
