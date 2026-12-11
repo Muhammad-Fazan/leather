@@ -330,6 +330,135 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   right: 0;
   transform: translateY(-50%);
 }
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  background: #D2CFCC;
+  color: #1a1a1a;
+  transition: opacity .22s ease;
+}
+.viewer[hidden] { display: none; }
+.viewer.dim { opacity: 0; pointer-events: none; }
+.viewer-photo-wrap { position: relative; min-width: 0; min-height: 0; }
+.viewer-photo {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 12%;
+  bottom: 12%;
+}
+.viewer-back, .viewer-close { position: absolute; z-index: 2; }
+.viewer-back {
+  top: 18px;
+  left: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #2a2a2a;
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.viewer-back svg { width: 18px; height: 18px; }
+.viewer-close {
+  top: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #e3dfd8;
+  border-radius: 8px;
+  background: #f7f4ef;
+  font-size: 13px;
+}
+.viewer-close svg { width: 12px; height: 12px; }
+.viewer-info {
+  align-self: center;
+  justify-self: start;
+  width: min(400px, 86%);
+  padding: 72px 28px 28px 8px;
+}
+.viewer-index { font-size: 12px; letter-spacing: .04em; color: #8a8681; }
+.viewer-name { font-weight: 700; font-size: 22px; line-height: 1.25; margin-top: 10px; }
+.viewer-price { font-size: 15px; margin-top: 6px; }
+.viewer-faces { display: flex; gap: 22px; margin-top: 26px; }
+.viewer-faces button {
+  padding-bottom: 6px;
+  border-bottom: 1px solid transparent;
+  color: #9a9691;
+  font-size: 14px;
+}
+.viewer-faces button.on { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+.viewer-size-label {
+  margin-top: 28px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: #8a8681;
+}
+.viewer-sizes { display: flex; gap: 10px; margin-top: 12px; }
+.viewer-sizes button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #d7d2cb;
+  font-size: 13px;
+}
+.viewer-sizes button.on { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+.viewer-add {
+  width: 100%;
+  height: 52px;
+  margin-top: 28px;
+  border-radius: 999px;
+  background: #9a958f;
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.viewer-add:disabled { cursor: default; }
+.add-spin {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+}
+.viewer-add.busy .add-spin { display: block; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.viewer-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  font-size: 13px;
+  color: #6e6a66;
+}
+.viewer-more { text-decoration: underline; text-underline-offset: 3px; }
+.flyer {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  border-radius: 12px;
+}
+.flyer.go { transition: transform .68s cubic-bezier(.22,.7,.2,1), opacity .68s ease; }
+.badge.pop { animation: badge-pop .35s ease; }
+@keyframes badge-pop { from { transform: scale(.55); } to { transform: scale(1); } }
+@media (max-width: 540px), (max-aspect-ratio: 1.15) {
+  .viewer { grid-template-columns: 1fr; grid-template-rows: minmax(0, 46%) minmax(0, 54%); }
+  .viewer-info { align-self: stretch; width: auto; max-height: 100%; overflow: auto; padding: 8px 20px 20px; }
+  .viewer-photo { left: 8%; right: 8%; top: 16%; bottom: 6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer, .flyer.go, .add-spin, .badge.pop { transition: none; animation: none; }
+}
 .track {
   position: absolute;
   top: 0;
@@ -437,6 +566,38 @@ body.settled .count {
   </aside>
   <div class="live" id="live" aria-live="polite"></div>
 </main>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-name">
+  <div class="viewer-photo-wrap">
+    <button class="viewer-back" id="viewer-back" type="button" aria-label="Previous piece">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 L6 9 L11 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+    <div class="viewer-photo"><div class="shot" id="viewer-shot"></div></div>
+  </div>
+  <div class="viewer-info">
+    <button class="viewer-close" id="viewer-close" type="button">Close
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path></svg>
+    </button>
+    <p class="viewer-index" id="viewer-index">1 / 4</p>
+    <h2 class="viewer-name" id="viewer-name"></h2>
+    <p class="viewer-price" id="viewer-price"></p>
+    <div class="viewer-faces" id="viewer-faces">
+      <button type="button" data-face="front" class="on">Front</button>
+      <button type="button" data-face="back">Back</button>
+    </div>
+    <p class="viewer-size-label">SIZE</p>
+    <div class="viewer-sizes" id="viewer-sizes">
+      <button type="button" data-size="S" class="on" aria-pressed="true">S</button>
+      <button type="button" data-size="M" aria-pressed="false">M</button>
+      <button type="button" data-size="L" aria-pressed="false">L</button>
+      <button type="button" data-size="XL" aria-pressed="false">XL</button>
+    </div>
+    <button class="viewer-add" id="viewer-add" type="button"><span class="add-spin" aria-hidden="true"></span><span class="add-text">Add to cart</span></button>
+    <div class="viewer-foot">
+      <span id="viewer-foot-name"></span>
+      <button class="viewer-more" id="viewer-more" type="button">View product page</button>
+    </div>
+  </div>
+</div>
 <script>
 (function () {
   const SHEET_URL = "models.webp";
@@ -502,6 +663,14 @@ body.settled .count {
   const bagBtn = document.getElementById("bag");
   const badge = document.getElementById("badge");
   const live = document.getElementById("live");
+  const viewer = document.getElementById("viewer");
+  const viewerShot = document.getElementById("viewer-shot");
+  const viewerName = document.getElementById("viewer-name");
+  const viewerPrice = document.getElementById("viewer-price");
+  const viewerIndexEl = document.getElementById("viewer-index");
+  const viewerFoot = document.getElementById("viewer-foot-name");
+  const viewerAdd = document.getElementById("viewer-add");
+  const addText = viewerAdd.querySelector(".add-text");
 
   const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = rm.matches;
@@ -522,6 +691,10 @@ body.settled .count {
   let swallowUntil = 0;
   let bag = 0;
   let overPanel = false;
+  let viewerOpen = false;
+  let viewerIndex = 0;
+  let viewerReturn = null;
+  let adding = false;
   let lastPanelTouch = -1e15;
   let nextAuto = 0;
   let smooth = null;
@@ -870,10 +1043,12 @@ body.settled .count {
     svg.setAttribute("viewBox", "0 0 12 12");
     svg.setAttribute("aria-hidden", "true");
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", "M6 1.5 V10.5 M1.5 6 H10.5");
+    path.setAttribute("d", "M1.5 6 H10.2 M6.6 2.6 L10.2 6 L6.6 9.4");
     path.setAttribute("fill", "none");
     path.setAttribute("stroke", "currentColor");
     path.setAttribute("stroke-width", "1.3");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
     svg.appendChild(path);
     return svg;
   }
@@ -902,7 +1077,8 @@ body.settled .count {
     const plus = document.createElement("button");
     plus.type = "button";
     plus.className = "plus";
-    plus.setAttribute("aria-label", "Add " + p.name + " to bag");
+    plus.dataset.name = p.name;
+    plus.setAttribute("aria-label", "View " + p.name);
     plus.appendChild(plusIcon());
     li.append(pack, meta, plus);
     return li;
@@ -997,7 +1173,7 @@ body.settled .count {
     if (reduced || !ready) return true;
     if (dragging || pressed) return true;
     if (mode === "scrub") return true;
-    if (overPanel) return true;
+    if (overPanel || viewerOpen) return true;
     if (panelFocused()) return true;
     if (document.hidden) return true;
     if (now - lastPanelTouch < 6000) return true;
@@ -1572,13 +1748,146 @@ body.settled .count {
     btn.addEventListener("focus", () => { focusSlot = +btn.dataset.k; });
     btn.addEventListener("blur", () => { if (focusSlot === +btn.dataset.k) focusSlot = -1; });
   });
-  cards.addEventListener("click", (e) => {
-    if (!e.target.closest(".plus")) return;
+  function pieceList() { return frontLook().pieces; }
+
+  function setSize(size) {
+    viewer.querySelectorAll("[data-size]").forEach((btn) => {
+      const on = btn.dataset.size === size;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function setFace(face) {
+    viewer.querySelectorAll("[data-face]").forEach((btn) => {
+      btn.classList.toggle("on", btn.dataset.face === face);
+    });
+    viewerShot.style.transform = face === "back" ? "scaleX(-1)" : "";
+  }
+
+  function showPiece(i) {
+    const pieces = pieceList();
+    if (!pieces.length) return;
+    viewerIndex = (i + pieces.length) % pieces.length;
+    const p = PRODUCTS[pieces[viewerIndex]];
+    viewerShot._box = p.box;
+    viewerName.textContent = p.name;
+    viewerPrice.textContent = "$" + p.price.toFixed(2);
+    viewerIndexEl.textContent = (viewerIndex + 1) + " / " + pieces.length;
+    viewerFoot.textContent = p.name;
+    setFace("front");
+    setSize("S");
+    fitShot(viewerShot);
+  }
+
+  function openViewer(name, returnEl) {
+    const pieces = pieceList();
+    let i = pieces.indexOf(name);
+    if (i < 0) i = 0;
+    viewerReturn = returnEl || null;
+    viewerOpen = true;
+    viewer.hidden = false;
+    viewer.classList.remove("dim");
+    showPiece(i);
+    restartAutoplay();
+    viewerAdd.focus();
+  }
+
+  function closeViewer() {
+    viewer.hidden = true;
+    viewer.classList.remove("dim");
+    viewerOpen = false;
+    adding = false;
+    viewerAdd.classList.remove("busy");
+    viewerAdd.disabled = false;
+    addText.textContent = "Add to cart";
+    restartAutoplay();
+    if (viewerReturn) viewerReturn.focus();
+  }
+
+  function commitBag() {
     bag += 1;
     badge.hidden = false;
     badge.textContent = String(bag);
+    badge.classList.remove("pop");
+    void badge.offsetWidth;
+    badge.classList.add("pop");
     bagBtn.setAttribute("aria-label", "Bag, " + bag + " " + (bag === 1 ? "item" : "items"));
+    adding = false;
+    viewerAdd.classList.remove("busy");
+    viewerAdd.disabled = false;
+    addText.textContent = "Add to cart";
+    viewer.classList.remove("dim");
     restartAutoplay();
+  }
+
+  function addFromViewer() {
+    if (adding || viewer.hidden) return;
+    adding = true;
+    viewerAdd.classList.add("busy");
+    viewerAdd.disabled = true;
+    addText.textContent = "Adding...";
+    if (reduced) {
+      commitBag();
+      return;
+    }
+    const from = viewerShot.getBoundingClientRect();
+    const to = bagBtn.getBoundingClientRect();
+    const cs = getComputedStyle(viewerShot);
+    const flyer = document.createElement("div");
+    flyer.className = "flyer";
+    flyer.style.backgroundImage = cs.backgroundImage;
+    flyer.style.backgroundSize = cs.backgroundSize;
+    flyer.style.backgroundPosition = cs.backgroundPosition;
+    flyer.style.backgroundRepeat = "no-repeat";
+    flyer.style.webkitMaskImage = cs.webkitMaskImage;
+    flyer.style.webkitMaskComposite = cs.webkitMaskComposite;
+    flyer.style.maskImage = cs.maskImage;
+    flyer.style.maskComposite = cs.maskComposite;
+    flyer.style.left = from.left + "px";
+    flyer.style.top = from.top + "px";
+    flyer.style.width = from.width + "px";
+    flyer.style.height = from.height + "px";
+    document.body.appendChild(flyer);
+    const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+    const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      flyer.remove();
+      commitBag();
+    };
+    window.setTimeout(() => {
+      viewer.classList.add("dim");
+      flyer.getBoundingClientRect();
+      flyer.classList.add("go");
+      flyer.style.transform = "translate(" + dx + "px," + dy + "px) scale(0.08)";
+      flyer.style.opacity = "0.2";
+    }, 280);
+    flyer.addEventListener("transitionend", done);
+    window.setTimeout(done, 1200);
+  }
+
+  cards.addEventListener("click", (e) => {
+    const btn = e.target.closest(".plus");
+    if (!btn) return;
+    openViewer(btn.dataset.name, btn);
+  });
+  document.getElementById("viewer-close").addEventListener("click", closeViewer);
+  document.getElementById("viewer-back").addEventListener("click", () => showPiece(viewerIndex - 1));
+  document.getElementById("viewer-faces").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-face]");
+    if (btn) setFace(btn.dataset.face);
+  });
+  document.getElementById("viewer-sizes").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-size]");
+    if (btn) setSize(btn.dataset.size);
+  });
+  viewerAdd.addEventListener("click", addFromViewer);
+  document.getElementById("viewer-more").addEventListener("click", () => viewerAdd.focus());
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !viewer.hidden) closeViewer();
   });
   panel.addEventListener("pointerenter", () => { overPanel = true; restartAutoplay(); });
   panel.addEventListener("pointerleave", () => { overPanel = false; restartAutoplay(); });
