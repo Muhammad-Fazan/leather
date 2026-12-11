@@ -7,7 +7,7 @@
 <meta name="description" content="TARROW Work ’26: six canvas workwear looks for men. Pick a look to see every piece in it.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://images.higgs.ai" crossorigin>
-<link rel="preload" as="image" crossorigin="anonymous" href="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103836_0757222f-18b8-4b37-a307-4c9e9aa92f0b.png&amp;w=3504&amp;q=85">
+<link rel="preload" as="image" href="models.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@200..800&amp;display=swap">
 <style>
 @font-face {
@@ -296,7 +296,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .app[data-layout="stacked"] .pack { width: var(--img-col); flex: none; }
 .shot {
   position: absolute;
-  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103837_02085cf8-5983-4df4-b754-7ed73f211852.png&w=2000&q=85");
+  background-image: url("pack.webp");
   background-repeat: no-repeat;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
@@ -439,13 +439,13 @@ body.settled .count {
 </main>
 <script>
 (function () {
-  const SHEET_URL = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103836_0757222f-18b8-4b37-a307-4c9e9aa92f0b.png&w=3504&q=85";
+  const SHEET_URL = "models.webp";
   const LOOKS = [
     { name: "Dock Walker", crop: [264, 48, 588, 1064], pieces: ["Harbour Duck Jacket", "Double-Knee Pant", "Heavy Crew Tee", "Foreman Lace Boot"], sc: 0.5, sw: 1.2 },
     { name: "Brick Shift", crop: [1556, 60, 372, 1048], pieces: ["Kiln Chore Jacket", "Plaster Canvas Pant", "Kiln Watch Cap"], sc: 0.49, sw: 1.35 },
     { name: "Quarry Hand", crop: [2696, 60, 388, 1056], pieces: ["Quarry Overshirt", "Yard Work Pant", "Night Shift Tee", "Dock Watch Cap"], sc: 0.5, sw: 1.1 },
     { name: "Night Rig", crop: [384, 1204, 336, 1052], pieces: ["Rigger Bib Overall", "Long Shift Crew", "Foreman Lace Boot"], sc: 0.5, sw: 1.15 },
-    { name: "Plaster Run", crop: [1500, 1204, 416, 1044], pieces: ["Plaster Zip Jacket", "Timber Crew Tee", "Carpenter Pant", "Kiln Tool Tote"], sc: 0.55, sw: 1.15 },
+    { name: "Saddle Run", crop: [1482, 1204, 451, 1044], pieces: ["Saddle Leather Jacket", "Cargo Drill Pant", "Ranch Lace Boot", "Weekender Duffel"], sc: 0.65, sw: 0.82 },
     { name: "Kiln Break", crop: [2688, 1200, 388, 1044], pieces: ["Brickyard Overshirt", "Gravel Crew Tee", "Siteline Cap"], sc: 0.58, sw: 1.2 }
   ];
   const PATCHES = {
@@ -470,13 +470,13 @@ body.settled .count {
   addProduct("Night Shift Tee", "Midnight jersey, soft from day one.", 48, [80, 1384, 492, 472]);
   addProduct("Rigger Bib Overall", "Navy duck with brass side buttons.", 186, [804, 1284, 264, 636]);
   addProduct("Long Shift Crew", "Long-sleeve jersey with ribbed cuffs.", 64, [1340, 1364, 476, 496]);
-  addProduct("Plaster Zip Jacket", "Light canvas, full zip, two pockets.", 158, [1964, 1368, 540, 496]);
-  addProduct("Timber Crew Tee", "Earth-brown cotton in a boxy cut.", 48, [2628, 1380, 488, 468]);
-  addProduct("Kiln Tool Tote", "Waxed canvas with six outer pockets.", 78, [128, 1960, 380, 496]);
+  addProduct("Saddle Leather Jacket", "Zip-front leather with a chest pocket.", 285, [1964, 1368, 540, 496]);
+  addProduct("Ranch Lace Boot", "Brown leather on a lug sole.", 240, [2628, 1380, 488, 468]);
+  addProduct("Weekender Duffel", "Pull-up leather with a shoulder strap.", 248, [128, 1960, 380, 496]);
   addProduct("Brickyard Overshirt", "Brushed cotton, heavy as a jacket.", 138, [684, 1964, 504, 508]);
   addProduct("Gravel Crew Tee", "Sand jersey that hides the dust.", 48, [1336, 1984, 488, 460]);
   addProduct("Siteline Cap", "Six-panel twill with a curved brim.", 38, [2032, 2056, 400, 356]);
-  addProduct("Carpenter Pant", "Khaki drill with a side tool loop.", 124, [2712, 1936, 300, 556]);
+  addProduct("Cargo Drill Pant", "Khaki drill with bellows pockets.", 128, [2712, 1936, 300, 556]);
 
   const SLOT_X = {
     wide: [0.818, 0.586, 0.368, 0.18, 0.027, -0.13],
@@ -1510,7 +1510,7 @@ body.settled .count {
     let attempt = 0;
     const go = () => {
       const img = new Image();
-      img.crossOrigin = "anonymous";
+      if (/^https?:\/\//i.test(SHEET_URL)) img.crossOrigin = "anonymous";
       img.onload = () => {
         sheet = img;
         layout();
