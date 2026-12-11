@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TARROW | Work ’26 Men</title>
+<meta name="description" content="TARROW Work ’26: six canvas workwear looks for men. Pick a look to see every piece in it.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link rel="preload" as="image" crossorigin="anonymous" href="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103836_0757222f-18b8-4b37-a307-4c9e9aa92f0b.png&amp;w=3504&amp;q=85">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@200..800&amp;display=swap">
+<style>
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2") format("woff2");
+}
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2") format("woff2");
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: #CAC2B6;
+  color: #2E3754;
+  font-family: Manrope, system-ui, sans-serif;
+}
+* { -webkit-tap-highlight-color: transparent; }
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+svg { display: block; }
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid #874839;
+  outline-offset: 3px;
+}
+.app {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--panel-w, 340px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: #CAC2B6;
+  overflow: hidden;
+}
+.stage { grid-column: 2; grid-row: 1; }
+.panel { grid-column: 1; grid-row: 1; }
+.app[data-layout="stacked"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 58fr) minmax(0, 42fr);
+}
+.app[data-layout="stacked"] .stage { grid-column: 1; grid-row: 1; }
+.app[data-layout="stacked"] .panel { grid-column: 1; grid-row: 2; }
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #CAC2B6;
+  cursor: grab;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.slots, .slot { touch-action: pinch-zoom; }
+body.dragging, body.dragging * { cursor: grabbing !important; }
+.plate {
+  position: absolute;
+  inset: -32px;
+  z-index: 0;
+  background: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103836_d2b0109f-45f7-4474-b910-f7523683299e.png&w=1920&q=85") center / cover no-repeat;
+  filter: blur(14px);
+  pointer-events: none;
+}
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: var(--header-h);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: var(--header-pl);
+  padding-right: var(--header-pr);
+  pointer-events: none;
+}
+.wordmark {
+  font-weight: 700;
+  font-size: var(--wordmark);
+  letter-spacing: .19em;
+  line-height: 1;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--tool-gap);
+  pointer-events: auto;
+}
+.tool {
+  position: relative;
+  width: var(--tool);
+  height: var(--tool);
+  display: grid;
+  place-items: center;
+}
+.tool svg { width: var(--icon); height: var(--icon); }
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #874839;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+.intro {
+  position: absolute;
+  z-index: 1;
+  left: var(--intro-left);
+  top: var(--intro-top);
+  width: max-content;
+  pointer-events: none;
+}
+.headline {
+  width: max-content;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: var(--headline);
+  line-height: 1.05;
+  letter-spacing: -.037em;
+  word-spacing: .035em;
+  white-space: nowrap;
+}
+.headline em { font-style: italic; font-weight: 400; }
+.subtitle {
+  width: max-content;
+  font-weight: 400;
+  font-size: var(--subtitle);
+  line-height: 1.35;
+  margin-top: var(--sub-mt);
+  white-space: nowrap;
+}
+.clip {
+  display: block;
+  overflow: hidden;
+  width: max-content;
+  padding: 0 .04em .03em 0;
+}
+.clip > span { display: inline-block; }
+.looks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.look {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  visibility: hidden;
+}
+.looks.on .look { visibility: visible; }
+.look canvas {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.shadow {
+  position: absolute;
+  bottom: 0;
+  height: 9%;
+  transform: translateY(50%);
+  background: radial-gradient(closest-side, rgba(67,55,42,.34), rgba(67,55,42,.14) 48%, transparent);
+  pointer-events: none;
+}
+.slots { position: absolute; inset: 0; z-index: 20; cursor: grab; }
+.slot { position: absolute; cursor: pointer; background: transparent; }
+.slot:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 25;
+  pointer-events: none;
+  background: #252934;
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--pill-size);
+  height: var(--pill-h);
+  line-height: var(--pill-h);
+  padding: 0 var(--pill-pad);
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+.panel {
+  position: relative;
+  background: #E4E1E2;
+  min-height: 0;
+  min-width: 0;
+}
+.scroller {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: var(--panel-pt) var(--panel-pr) var(--panel-pb) var(--pad);
+}
+.scroller::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  height: var(--head-h);
+  margin-bottom: var(--head-mb);
+}
+.kit {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: var(--head-size);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.count {
+  font-weight: 400;
+  font-size: var(--count-size);
+  letter-spacing: .14em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cards {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+}
+.app[data-cols="2"] .cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 16px;
+}
+.card { position: relative; }
+.pack {
+  position: relative;
+  width: 100%;
+  height: var(--pack-h);
+  background: #D2CFCC;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.app[data-layout="stacked"] .card { display: flex; align-items: center; }
+.app[data-layout="stacked"] .pack { width: var(--img-col); flex: none; }
+.shot {
+  position: absolute;
+  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103837_02085cf8-5983-4df4-b754-7ed73f211852.png&w=2000&q=85");
+  background-repeat: no-repeat;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+.meta { padding: var(--meta-pt) var(--meta-pr) 0 var(--meta-pl); min-width: 0; }
+.app[data-layout="stacked"] .meta { flex: 1; }
+.pname { font-weight: 700; font-size: var(--name-size); line-height: 1.35; }
+.pdesc { font-weight: 400; font-size: var(--desc-size); line-height: 1.4; margin-top: var(--desc-mt); }
+.pprice { font-weight: 700; font-size: var(--price-size); line-height: 1.3; margin-top: var(--price-mt); }
+.plus {
+  position: absolute;
+  z-index: 1;
+  width: var(--plus);
+  height: var(--plus);
+  border-radius: 50%;
+  background: var(--plus-bg);
+  display: grid;
+  place-items: center;
+  right: var(--plus-inset);
+  top: calc(var(--pack-h) - var(--plus) - var(--plus-inset));
+}
+.plus svg { width: 12px; height: 12px; }
+.app[data-layout="stacked"] .plus {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+.track {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  z-index: 3;
+  touch-action: none;
+}
+.track[hidden] { display: none; }
+.thumb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 5px;
+  background: #874839;
+}
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  grid-column: 1;
+  grid-row: 1;
+}
+body.hold .wordmark,
+body.hold .hl,
+body.hold .sub,
+body.hold .ph,
+body.hold .count { opacity: 0; }
+body.play .wordmark { animation: rise 950ms cubic-bezier(.2, .7, .2, 1) both; }
+body.play .hl { animation: rise 950ms cubic-bezier(.2, .7, .2, 1) 75ms both; }
+body.play .sub { animation: rise 950ms cubic-bezier(.2, .7, .2, 1) 150ms both; }
+body.play .ph { animation: rise 950ms cubic-bezier(.2, .7, .2, 1) 225ms both; }
+body.play .count { animation: rise 950ms cubic-bezier(.2, .7, .2, 1) 300ms both; }
+@keyframes rise {
+  from { transform: translateY(45%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+body.settled .wordmark,
+body.settled .hl,
+body.settled .sub,
+body.settled .ph,
+body.settled .count {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hold .wordmark,
+  body.hold .hl,
+  body.hold .sub,
+  body.hold .ph,
+  body.hold .count { opacity: 1; }
+}
+</style>
+</head>
+<body class="hold">
+<main class="app" id="app">
+  <section class="stage" id="stage" aria-label="Work ’26 looks">
+    <div class="plate"></div>
+    <header class="header">
+      <div class="wordmark">TARROW</div>
+      <div class="tools">
+        <button class="tool" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.3" cy="10.3" r="7.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+            <path d="M16 16 L22 22" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+          </svg>
+        </button>
+        <button class="tool" type="button" id="bag" aria-label="Bag, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 7.5 H19.5 L20.8 22.5 H3.2 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+            <path d="M8 10 V5.8 A4 4 0 0 0 16 5.8 V10" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+          </svg>
+          <span class="badge" id="badge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+    <div class="intro" id="intro">
+      <h1 class="headline"><span class="clip"><span class="hl">Work <em>’26</em> Men</span></span></h1>
+      <p class="subtitle clip"><span class="sub">Six looks, made for the job</span></p>
+    </div>
+    <div class="looks" id="looks" aria-hidden="true"></div>
+    <div class="slots" id="slots">
+      <button class="slot" type="button" data-k="0"></button>
+      <button class="slot" type="button" data-k="1"></button>
+      <button class="slot" type="button" data-k="2"></button>
+      <button class="slot" type="button" data-k="3"></button>
+      <button class="slot" type="button" data-k="4"></button>
+    </div>
+    <div class="pill" id="pill" aria-hidden="true"></div>
+  </section>
+  <aside class="panel" id="panel" aria-labelledby="kit-title">
+    <div class="scroller" id="scroller" tabindex="0">
+      <div class="head">
+        <h2 class="clip kit" id="kit-title"><span class="ph">The full kit</span></h2>
+        <span class="count" id="count">4 PIECES</span>
+      </div>
+      <ul class="cards" id="cards"></ul>
+    </div>
+    <div class="track" id="track" hidden aria-hidden="true"><div class="thumb" id="thumb"></div></div>
+  </aside>
+  <div class="live" id="live" aria-live="polite"></div>
+</main>
+<script>
+(function () {
+  const SHEET_URL = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103836_0757222f-18b8-4b37-a307-4c9e9aa92f0b.png&w=3504&q=85";
+  const LOOKS = [
+    { name: "Dock Walker", crop: [264, 48, 588, 1064], pieces: ["Harbour Duck Jacket", "Double-Knee Pant", "Heavy Crew Tee", "Foreman Lace Boot"], sc: 0.5, sw: 1.2 },
+    { name: "Brick Shift", crop: [1556, 60, 372, 1048], pieces: ["Kiln Chore Jacket", "Plaster Canvas Pant", "Kiln Watch Cap"], sc: 0.49, sw: 1.35 },
+    { name: "Quarry Hand", crop: [2696, 60, 388, 1056], pieces: ["Quarry Overshirt", "Yard Work Pant", "Night Shift Tee", "Dock Watch Cap"], sc: 0.5, sw: 1.1 },
+    { name: "Night Rig", crop: [384, 1204, 336, 1052], pieces: ["Rigger Bib Overall", "Long Shift Crew", "Foreman Lace Boot"], sc: 0.5, sw: 1.15 },
+    { name: "Plaster Run", crop: [1500, 1204, 416, 1044], pieces: ["Plaster Zip Jacket", "Timber Crew Tee", "Carpenter Pant", "Kiln Tool Tote"], sc: 0.55, sw: 1.15 },
+    { name: "Kiln Break", crop: [2688, 1200, 388, 1044], pieces: ["Brickyard Overshirt", "Gravel Crew Tee", "Siteline Cap"], sc: 0.58, sw: 1.2 }
+  ];
+  const PATCHES = {
+    1: [[[1608, 645], [1615, 645], [1616, 663], [1618, 672], [1611, 670], [1606, 660]]],
+    3: [
+      [[470, 1480], [491, 1469], [500, 1469], [512, 1491], [515, 1520], [505, 1526], [494, 1514], [481, 1499]],
+      [[489, 1569], [500, 1574], [512, 1589], [508, 1590], [499, 1582]]
+    ]
+  };
+  const PRODUCTS = {};
+  function addProduct(name, desc, price, box) { PRODUCTS[name] = { name, desc, price, box }; }
+  addProduct("Harbour Duck Jacket", "Dense cotton duck, built to last.", 165, [56, 100, 536, 488]);
+  addProduct("Double-Knee Pant", "Reinforced knees, roomy straight leg.", 128, [776, 68, 312, 556]);
+  addProduct("Heavy Crew Tee", "Thick ecru jersey with a tight collar.", 48, [1324, 108, 512, 484]);
+  addProduct("Foreman Lace Boot", "Full-grain leather on a welted sole.", 240, [2028, 212, 396, 352]);
+  addProduct("Kiln Chore Jacket", "Brick canvas with three patch pockets.", 172, [2608, 96, 532, 492]);
+  addProduct("Plaster Canvas Pant", "Undyed canvas, cut wide and straight.", 118, [164, 700, 320, 580]);
+  addProduct("Kiln Watch Cap", "Ribbed merino with a deep turn-up.", 42, [744, 796, 384, 360]);
+  addProduct("Quarry Overshirt", "Washed sand twill, worn open or shut.", 154, [1324, 712, 520, 516]);
+  addProduct("Yard Work Pant", "Navy twill with a hammer-ready seat.", 112, [2072, 708, 324, 572]);
+  addProduct("Dock Watch Cap", "Close-knit wool for early starts.", 42, [2672, 796, 384, 360]);
+  addProduct("Night Shift Tee", "Midnight jersey, soft from day one.", 48, [80, 1384, 492, 472]);
+  addProduct("Rigger Bib Overall", "Navy duck with brass side buttons.", 186, [804, 1284, 264, 636]);
+  addProduct("Long Shift Crew", "Long-sleeve jersey with ribbed cuffs.", 64, [1340, 1364, 476, 496]);
+  addProduct("Plaster Zip Jacket", "Light canvas, full zip, two pockets.", 158, [1964, 1368, 540, 496]);
+  addProduct("Timber Crew Tee", "Earth-brown cotton in a boxy cut.", 48, [2628, 1380, 488, 468]);
+  addProduct("Kiln Tool Tote", "Waxed canvas with six outer pockets.", 78, [128, 1960, 380, 496]);
+  addProduct("Brickyard Overshirt", "Brushed cotton, heavy as a jacket.", 138, [684, 1964, 504, 508]);
+  addProduct("Gravel Crew Tee", "Sand jersey that hides the dust.", 48, [1336, 1984, 488, 460]);
+  addProduct("Siteline Cap", "Six-panel twill with a curved brim.", 38, [2032, 2056, 400, 356]);
+  addProduct("Carpenter Pant", "Khaki drill with a side tool loop.", 124, [2712, 1936, 300, 556]);
+
+  const SLOT_X = {
+    wide: [0.818, 0.586, 0.368, 0.18, 0.027, -0.13],
+    stacked: [0.8, 0.555, 0.363, 0.205, 0.068, -0.13]
+  };
+  const SLOT_RISE = [0, 0.061, 0.095, 0.11, 0.142, 0.16];
+  const SLOT_SCALE = [1, 0.8, 0.64, 0.55, 0.436, 0.38];
+  const SLOT_OPACITY = [1, 1, 0.97, 0.82, 0.5, 0];
+
+  const app = document.getElementById("app");
+  const stage = document.getElementById("stage");
+  const intro = document.getElementById("intro");
+  const looksEl = document.getElementById("looks");
+  const slotsEl = document.getElementById("slots");
+  const slotBtns = Array.from(slotsEl.querySelectorAll(".slot"));
+  const pill = document.getElementById("pill");
+  const panel = document.getElementById("panel");
+  const scroller = document.getElementById("scroller");
+  const cards = document.getElementById("cards");
+  const countEl = document.getElementById("count");
+  const track = document.getElementById("track");
+  const thumb = document.getElementById("thumb");
+  const bagBtn = document.getElementById("bag");
+  const badge = document.getElementById("badge");
+  const live = document.getElementById("live");
+
+  const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduced = rm.matches;
+  const geo = { layout: "wide", u: 1, W: 1, H: 1, S: 80, floor: 0, pillH: 22 };
+  const looks = [];
+  let sheet = null;
+  let ready = false;
+  let mode = "rest";
+  let anchor = 0;
+  let shownAnchor = null;
+  let motion = null;
+  let scrub = null;
+  let snapTimer = 0;
+  let snapPending = false;
+  let press = null;
+  let dragging = false;
+  let pressed = false;
+  let swallowUntil = 0;
+  let bag = 0;
+  let overPanel = false;
+  let lastPanelTouch = -1e15;
+  let nextAuto = 0;
+  let smooth = null;
+  let thumbDrag = null;
+  let pointerSlot = -1;
+  let focusSlot = -1;
+  let pillOpacity = 0;
+  let pillLookShown = -1;
+  let pillRide = -1;
+  let entrancePlayed = false;
+  let swapTimer = 0;
+  let swapUser = false;
+  let cardsAnim = null;
+  let didFirstCards = false;
+  let announceQueued = false;
+  let announceMsg = "";
+  let lastNow = 0;
+  let layoutQueued = false;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mod(n, m) { return ((n % m) + m) % m; }
+  function px(n) { return (Math.round(n * 100) / 100) + "px"; }
+  function ss(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return t * t * (3 - 2 * t);
+  }
+  function bez(t, p1, p2) {
+    const u = 1 - t;
+    return 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t;
+  }
+  function easeGlide(x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 22; i++) {
+      const mid = (lo + hi) * 0.5;
+      if (bez(mid, 0.75, 0.3) < x) lo = mid;
+      else hi = mid;
+    }
+    return bez((lo + hi) * 0.5, 0, 0.95);
+  }
+  function glideProgress(t) {
+    if (t <= 33) return 0;
+    if (t >= 813) return 1;
+    return easeGlide((t - 33) / 780);
+  }
+  function glideSlope(t) {
+    return (glideProgress(t + 8) - glideProgress(t - 8)) / 0.016;
+  }
+  function xs() { return geo.layout === "stacked" ? SLOT_X.stacked : SLOT_X.wide; }
+  function slotPose(s) {
+    const x = xs()[s];
+    return { x, rise: SLOT_RISE[s], scale: SLOT_SCALE[s], opacity: SLOT_OPACITY[s] };
+  }
+  function chooseLayout(w, h) {
+    if (h <= 0) return "wide";
+    const ar = w / h;
+    if (w <= 540 || ar <= 1.15) return "stacked";
+    if (h <= 500 && w >= 541) return "short";
+    return "wide";
+  }
+  function oneLookPx() {
+    const x = xs();
+    return Math.max(1, ((x[0] - x[4]) / 4) * geo.W);
+  }
+
+  function applyTokens(vw, vh) {
+    const layout = geo.layout;
+    const u = geo.u;
+    const wideStack = layout === "stacked" && vw >= 720;
+    const pad = layout === "wide" ? Math.max(16, 25 * u) : layout === "short" ? 14 : Math.max(16, 0.035 * vw);
+    const set = (k, v) => app.style.setProperty(k, v);
+    app.dataset.layout = layout;
+    app.dataset.cols = wideStack ? "2" : "1";
+    set("--pad", px(pad));
+    set("--panel-w", layout === "wide" ? px(Math.max(250, 340 * u)) : layout === "short" ? "clamp(196px, 32vw, 300px)" : "auto");
+    set("--header-h", px(layout === "wide" ? Math.max(52, 92 * u) : layout === "short" ? 48 : Math.max(54, 82 * u)));
+    set("--header-pl", px(layout === "wide" ? Math.max(16, 35 * u) : layout === "short" ? 16 : pad));
+    set("--header-pr", px(layout === "wide" ? 22 * u : layout === "short" ? 8 : Math.max(0, pad - 8)));
+    set("--wordmark", px(layout === "stacked" ? Math.max(17, 26 * u) : Math.max(16, 25 * u)));
+    set("--intro-left", px(layout === "wide" ? Math.max(16, 35 * u) : layout === "short" ? 16 : pad));
+    set("--intro-top", px(layout === "wide" ? Math.max(50, 100 * u) : layout === "short" ? 44 : Math.max(52, 82 * u)));
+    set("--headline", px(layout === "wide" ? Math.max(34, 95 * u) : layout === "short" ? Math.max(30, 0.092 * vh) : Math.max(40, 78 * u)));
+    set("--subtitle", px(layout === "stacked" ? Math.max(12, 20 * u) : Math.max(12, 22 * u)));
+    set("--sub-mt", px(-7 * u));
+    set("--tool", px(Math.max(36, 44 * u)));
+    set("--icon", px(Math.max(19, 24 * u)));
+    set("--tool-gap", px(5 * u));
+    set("--panel-pt", px(layout === "wide" ? Math.max(18, 44 * u) : layout === "short" ? 12 : Math.max(12, 20 * u)));
+    set("--panel-pr", px(Math.max(0, pad - 1)));
+    set("--panel-pb", px(Math.max(20, 30 * u)));
+    set("--head-h", layout === "wide" ? px(Math.max(34, 52 * u)) : "auto");
+    set("--head-mb", px(layout === "wide" ? 11 * u : layout === "short" ? 8 : Math.max(10, 14 * u)));
+    set("--head-size", px(layout === "wide" ? Math.max(25, 42 * u) : layout === "short" ? 24 : Math.max(25, 38 * u)));
+    set("--count-size", px(Math.max(11, 13 * u)));
+    set("--card-gap", px(layout === "wide" ? 30 * u : layout === "short" ? 16 : 10));
+    const packH = layout === "wide" ? Math.max(190, 443 * u) : layout === "short" ? Math.max(150, 0.46 * vh) : (wideStack ? Math.max(100, 134 * u) : Math.max(92, 150 * u));
+    set("--pack-h", px(packH));
+    set("--img-col", px(wideStack ? Math.max(80, 104 * u) : Math.max(92, 150 * u)));
+    set("--radius", px(Math.max(10, 14 * u)));
+    set("--plus", px(layout !== "stacked" ? Math.max(28, 38 * u) : wideStack ? Math.max(30, 36 * u) : Math.max(32, 42 * u)));
+    set("--plus-inset", px(Math.max(8, 11 * u)));
+    set("--plus-bg", layout === "stacked" ? "#D2CFCC" : "#E7E4E4");
+    set("--meta-pt", px(layout === "stacked" ? 0 : Math.max(9, 15 * u)));
+    if (layout === "stacked") {
+      set("--meta-pr", px(wideStack ? Math.max(36, 44 * u) : Math.max(42, 56 * u)));
+      set("--meta-pl", px(wideStack ? Math.max(10, 14 * u) : Math.max(12, 18 * u)));
+      set("--name-size", px(wideStack ? Math.max(13, 17 * u) : Math.max(14, 19 * u)));
+      set("--desc-size", px(wideStack ? Math.max(11, 13.5 * u) : Math.max(11.5, 15 * u)));
+      set("--price-size", px(Math.max(13, 17 * u)));
+    } else {
+      set("--meta-pr", "1px");
+      set("--meta-pl", "1px");
+      set("--name-size", px(Math.max(13, 17 * u)));
+      set("--desc-size", px(Math.max(11, 13.5 * u)));
+      set("--price-size", px(Math.max(12, 16 * u)));
+    }
+    set("--desc-mt", px(Math.max(2, 4 * u)));
+    set("--price-mt", px(Math.max(5, 11 * u)));
+    set("--pill-size", px(Math.max(11, 13 * u)));
+    set("--pill-h", px(Math.max(22, 28 * u)));
+    set("--pill-pad", px(Math.max(9, 14 * u)));
+  }
+
+  function measureS() {
+    const W = geo.W;
+    const H = geo.H;
+    const introRight = intro.offsetLeft + intro.offsetWidth;
+    const titleBottom = intro.offsetTop + intro.offsetHeight;
+    const pillH = pill.offsetHeight || 22;
+    geo.pillH = pillH;
+    let S;
+    let floor;
+    if (geo.layout === "wide") {
+      S = Math.min(H * 0.658, W * 0.54);
+      floor = H * 0.838 - 0.3 * (H * 0.658 - S);
+      const x = SLOT_X.wide;
+      for (let n = 0; n < 3; n++) {
+        let next = S;
+        for (let i = 1; i <= 4; i++) {
+          const cx = x[i] * W - S * SLOT_SCALE[i] * 0.22;
+          if (!(cx > introRight)) {
+            const cap = (floor - titleBottom - 8 - pillH) / (SLOT_SCALE[i] * 1.09 + SLOT_RISE[i]);
+            if (isFinite(cap)) next = Math.min(next, cap);
+          }
+        }
+        S = next;
+        floor = H * 0.838 - 0.3 * (H * 0.658 - S);
+      }
+    } else if (geo.layout === "short") {
+      floor = H - 18;
+      S = Math.min((floor - 76) / 1.035, W * 0.56);
+      const x = SLOT_X.wide;
+      let next = S;
+      for (let i = 1; i <= 4; i++) {
+        const cx = x[i] * W - S * SLOT_SCALE[i] * 0.22;
+        if (!(cx > introRight)) {
+          const cap = (floor - titleBottom - 8 - pillH) / (SLOT_SCALE[i] * 1.09 + SLOT_RISE[i]);
+          if (isFinite(cap)) next = Math.min(next, cap);
+        }
+      }
+      S = next;
+    } else {
+      floor = H - Math.max(14, H * 0.045);
+      S = Math.min((floor - titleBottom - 28) / 1.015, W * 0.68);
+    }
+    if (!isFinite(S)) S = 80;
+    S = Math.max(80, S);
+    if (geo.layout === "wide") floor = H * 0.838 - 0.3 * (H * 0.658 - S);
+    if (!isFinite(floor)) floor = H * 0.8;
+    geo.S = S;
+    geo.floor = floor;
+  }
+
+  function sizeLooks() {
+    const S = geo.S;
+    for (const look of looks) {
+      const h = S * look.crop[3] / 1064;
+      const w = h * (look.crop[2] / look.crop[3]);
+      look.nat = { w, h };
+      look.el.style.width = w + "px";
+      look.el.style.height = h + "px";
+      look.shadow.style.width = (look.sw * w) + "px";
+      look.shadow.style.left = ((look.sc - look.sw / 2) * w) + "px";
+    }
+  }
+
+  function layoutSlots() {
+    const x = xs();
+    const W = geo.W;
+    const S = geo.S;
+    const floor = geo.floor;
+    for (let i = 0; i < 5; i++) {
+      const left = i === 4 ? 0 : ((x[i] + x[i + 1]) / 2) * W;
+      const right = i === 0 ? W : ((x[i] + x[i - 1]) / 2) * W;
+      const bottom = floor - SLOT_RISE[i] * S + 8;
+      const top = Math.max(52, bottom - SLOT_SCALE[i] * S * 1.16 - 8);
+      const btn = slotBtns[i];
+      btn.style.left = left + "px";
+      btn.style.width = Math.max(0, right - left) + "px";
+      btn.style.top = top + "px";
+      btn.style.height = Math.max(0, bottom - top) + "px";
+    }
+  }
+
+  function paintLook(look) {
+    if (!sheet || !look.nat) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const sx = look.crop[0], sy = look.crop[1], sw = look.crop[2], sh = look.crop[3];
+    const backing = Math.min(1, (look.nat.h * dpr) / sh);
+    const cw = Math.max(1, Math.round(sw * backing));
+    const ch = Math.max(1, Math.round(sh * backing));
+    if (look.backing === backing && look.canvas.width === cw && look.canvas.height === ch) return;
+    look.backing = backing;
+    const canvas = look.canvas;
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext("2d");
+    const ix = sheet.naturalWidth / 3504;
+    const iy = sheet.naturalHeight / 2336;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(sheet, sx * ix, sy * iy, sw * ix, sh * iy, 0, 0, cw, ch);
+    const patches = PATCHES[look.index];
+    if (!patches) return;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "#000";
+    for (const poly of patches) {
+      ctx.beginPath();
+      for (let i = 0; i < poly.length; i++) {
+        const x = (poly[i][0] - sx) * backing;
+        const y = (poly[i][1] - sy) * backing;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function paintAll() { for (const look of looks) paintLook(look); }
+
+  function applyLook(look) {
+    const p = look.rendered;
+    if (!p || !look.nat || !geo.W) return;
+    const left = p.x * geo.W - (look.nat.w * p.scale) / 2;
+    const top = geo.floor - p.rise * geo.S - look.nat.h * p.scale;
+    look.el.style.transform = "translate3d(" + left + "px," + top + "px,0) scale(" + p.scale + ")";
+    look.el.style.opacity = String(clamp(p.opacity, 0, 1));
+    if (p.blur > 0.05) {
+      const radius = p.blur * (geo.S / 592) / Math.max(p.scale, 0.4);
+      look.el.style.filter = "blur(" + radius + "px)";
+    } else if (look.el.style.filter !== "none") {
+      look.el.style.filter = "none";
+    }
+  }
+
+  function applyRest() {
+    for (let i = 0; i < looks.length; i++) {
+      const look = looks[i];
+      const s = mod(i - anchor, 6);
+      look.slot = s;
+      const pose = slotPose(s);
+      look.rendered = { x: pose.x, rise: pose.rise, scale: pose.scale, opacity: pose.opacity, blur: 0 };
+      look.el.style.zIndex = String(10 - s);
+      applyLook(look);
+    }
+  }
+
+  function layout() {
+    const w = app.clientWidth;
+    const h = app.clientHeight;
+    if (w < 8 || h < 8) return;
+    geo.layout = chooseLayout(w, h);
+    geo.u = geo.layout === "stacked" ? Math.min(w / 760, h / 1100) : Math.min(w / 1440, h / 900);
+    applyTokens(w, h);
+    geo.W = stage.clientWidth;
+    geo.H = stage.clientHeight;
+    if (geo.W < 8 || geo.H < 8) return;
+    measureS();
+    sizeLooks();
+    layoutSlots();
+    paintAll();
+    fitAll();
+    updateThumb();
+    if (mode === "rest") applyRest();
+  }
+
+  function scheduleLayout() {
+    if (layoutQueued) return;
+    layoutQueued = true;
+    requestAnimationFrame(() => {
+      layoutQueued = false;
+      layout();
+    });
+  }
+
+  function fitShot(shot) {
+    const pack = shot.parentElement;
+    if (!pack) return;
+    const aw = pack.clientWidth;
+    const ah = pack.clientHeight;
+    if (aw < 2 || ah < 2) return;
+    const box = shot._box;
+    const x = box[0], y = box[1], bw = box[2], bh = box[3];
+    const ex = x - 0.045 * bw;
+    const ey = y - 0.035 * bh;
+    const ew = bw * 1.09;
+    const eh = bh * 1.07;
+    const k = Math.min((aw * 0.8) / Math.max(bw, 470), (ah * 0.8) / Math.max(bh, 540));
+    const dw = ew * k;
+    const dh = eh * k;
+    shot.style.width = dw + "px";
+    shot.style.height = dh + "px";
+    shot.style.left = ((aw - dw) / 2) + "px";
+    shot.style.top = ((ah - dh) / 2) + "px";
+    shot.style.backgroundSize = (3200 * k) + "px " + (2560 * k) + "px";
+    shot.style.backgroundPosition = (-ex * k) + "px " + (-ey * k) + "px";
+  }
+  function fitAll() {
+    const shots = cards.querySelectorAll(".shot");
+    for (let i = 0; i < shots.length; i++) fitShot(shots[i]);
+  }
+
+  function updateThumb() {
+    const view = scroller.clientHeight;
+    const content = scroller.scrollHeight;
+    if (content <= view + 1) {
+      track.hidden = true;
+      return;
+    }
+    track.hidden = false;
+    const thumbH = Math.max(28, (view * view) / content);
+    const maxScroll = content - view;
+    const travel = Math.max(0, view - thumbH);
+    const top = maxScroll > 0 ? (scroller.scrollTop / maxScroll) * travel : 0;
+    thumb.style.height = thumbH + "px";
+    thumb.style.transform = "translateY(" + top + "px)";
+  }
+
+  function plusIcon() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 12 12");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M6 1.5 V10.5 M1.5 6 H10.5");
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.3");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function makeCard(p) {
+    const li = document.createElement("li");
+    li.className = "card";
+    const pack = document.createElement("div");
+    pack.className = "pack";
+    const shot = document.createElement("div");
+    shot.className = "shot";
+    shot._box = p.box;
+    pack.appendChild(shot);
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const n = document.createElement("p");
+    n.className = "pname";
+    n.textContent = p.name;
+    const d = document.createElement("p");
+    d.className = "pdesc";
+    d.textContent = p.desc;
+    const price = document.createElement("p");
+    price.className = "pprice";
+    price.textContent = "$" + p.price;
+    meta.append(n, d, price);
+    const plus = document.createElement("button");
+    plus.type = "button";
+    plus.className = "plus";
+    plus.setAttribute("aria-label", "Add " + p.name + " to bag");
+    plus.appendChild(plusIcon());
+    li.append(pack, meta, plus);
+    return li;
+  }
+
+  function announce(name, n) {
+    announceMsg = name + ", " + n + " pieces";
+    if (announceQueued) return;
+    announceQueued = true;
+    live.textContent = "";
+    requestAnimationFrame(() => {
+      announceQueued = false;
+      live.textContent = announceMsg;
+    });
+  }
+
+  function frontLook() { return LOOKS[mod(shownAnchor || 0, 6)]; }
+
+  function fillCards() {
+    const look = frontLook();
+    countEl.textContent = look.pieces.length + " PIECES";
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < look.pieces.length; i++) frag.appendChild(makeCard(PRODUCTS[look.pieces[i]]));
+    cards.replaceChildren(frag);
+    scroller.scrollTop = 0;
+    smooth = null;
+    fitAll();
+    updateThumb();
+  }
+
+  function requestSwap(user) {
+    if (user) swapUser = true;
+    if (!didFirstCards) {
+      didFirstCards = true;
+      swapUser = false;
+      fillCards();
+      return;
+    }
+    if (reduced) {
+      fillCards();
+      if (swapUser) {
+        swapUser = false;
+        const look = frontLook();
+        announce(look.name, look.pieces.length);
+      }
+      return;
+    }
+    if (cardsAnim) { cardsAnim.cancel(); cardsAnim = null; }
+    cards.style.opacity = "0";
+    if (swapTimer) return;
+    swapTimer = setTimeout(() => {
+      swapTimer = 0;
+      fillCards();
+      const userNow = swapUser;
+      swapUser = false;
+      cards.style.opacity = "";
+      cardsAnim = cards.animate(
+        [{ opacity: 0.35 }, { opacity: 1 }],
+        { duration: 30, easing: "linear", fill: "forwards" }
+      );
+      if (userNow) {
+        const look = frontLook();
+        announce(look.name, look.pieces.length);
+      }
+    }, 40);
+  }
+
+  function updateLabels() {
+    const base = shownAnchor || 0;
+    for (let k = 0; k < 5; k++) {
+      const name = LOOKS[mod(base + k, 6)].name;
+      slotBtns[k].setAttribute("aria-label", k === 0 ? name + ", current look" : "Show the " + name + " look");
+    }
+  }
+
+  function setShown(a, user) {
+    const prevLook = shownAnchor == null ? -2 : mod(shownAnchor, 6);
+    shownAnchor = a;
+    for (let i = 0; i < looks.length; i++) looks[i].slot = mod(i - a, 6);
+    updateLabels();
+    if (mod(a, 6) !== prevLook) requestSwap(!!user);
+  }
+
+  function restartAutoplay() { nextAuto = performance.now() + 2000; }
+  function clearPanelTouch() { lastPanelTouch = -1e15; }
+
+  function panelFocused() {
+    const a = document.activeElement;
+    return !!(a && a !== document.body && panel.contains(a));
+  }
+  function blocked(now) {
+    if (reduced || !ready) return true;
+    if (dragging || pressed) return true;
+    if (mode === "scrub") return true;
+    if (overPanel) return true;
+    if (panelFocused()) return true;
+    if (document.hidden) return true;
+    if (now - lastPanelTouch < 6000) return true;
+    return false;
+  }
+
+  function clearSnap() {
+    if (snapTimer) clearTimeout(snapTimer);
+    snapTimer = 0;
+    snapPending = false;
+  }
+
+  function beginTimed(k, user) {
+    if (k < 1) return;
+    clearSnap();
+    const base = shownAnchor == null ? 0 : shownAnchor;
+    const slotsNow = looks.map((look) => look.slot);
+    const starts = looks.map((look) => ({
+      x: look.rendered.x,
+      rise: look.rendered.rise,
+      scale: look.rendered.scale,
+      opacity: look.rendered.opacity,
+      blur: look.rendered.blur || 0
+    }));
+    const wrapping = slotsNow.map((s) => s < k);
+    const popping = k > 1 ? slotsNow.indexOf(k) : -1;
+    anchor = base + k;
+    pillRide = pillOpacity > 0.05 ? pillLookShown : -1;
+    for (let i = 0; i < looks.length; i++) {
+      const ns = mod(slotsNow[i] - k, 6);
+      looks[i].slot = ns;
+      if (!reduced) looks[i].el.style.zIndex = wrapping[i] ? "1" : String(10 - ns);
+    }
+    setShown(anchor, user);
+    restartAutoplay();
+    if (reduced) {
+      mode = "rest";
+      scrub = null;
+      motion = null;
+      applyRest();
+      return;
+    }
+    mode = "timed";
+    scrub = null;
+    motion = { t0: performance.now(), k, starts, wrapping, popping };
+  }
+
+  function stateAt(P, speed) {
+    const B = Math.floor(P + 0.000001);
+    let q = P - B;
+    if (q < 0) q = 0;
+    else if (q > 1) q = 1;
+    const rest = q < 0.0001;
+    const m = Math.sin(Math.PI * q);
+    const sp = Math.min(1, Math.abs(speed) / 2);
+    const out = new Array(6);
+    for (let i = 0; i < 6; i++) {
+      const s = mod(i - B, 6);
+      const dest = rest ? s : mod(s - 1, 6);
+      const A = slotPose(s);
+      const C = slotPose(dest);
+      let x, rise, scale, opacity, blur, z;
+      if (rest) {
+        x = A.x; rise = A.rise; scale = A.scale; opacity = A.opacity;
+        blur = 0; z = 10 - s;
+      } else {
+        x = lerp(A.x, C.x, q);
+        rise = lerp(A.rise, C.rise, q);
+        scale = lerp(A.scale, C.scale, q);
+        opacity = lerp(A.opacity, C.opacity, q);
+        if (s === 0) {
+          const g = Math.pow(m, 0.7);
+          opacity *= 1 - 0.68 * g;
+          blur = 7 * g;
+          z = 1;
+        } else {
+          blur = 1.8 * m * sp;
+          z = 10 - dest;
+        }
+      }
+      out[i] = { x, rise, scale, opacity, blur, z };
+    }
+    return out;
+  }
+
+  function beginScrub() {
+    if (mode === "scrub") return;
+    const now = performance.now();
+    let P;
+    let vel;
+    let wheelDir = 0;
+    if (mode === "timed" && motion && motion.k === 1) {
+      const t = now - motion.t0;
+      P = (shownAnchor - 1) + glideProgress(t);
+      vel = glideSlope(t);
+      wheelDir = 1;
+    } else if (mode === "timed") {
+      P = shownAnchor;
+      vel = 0;
+      wheelDir = 1;
+    } else {
+      P = shownAnchor || 0;
+      vel = 0;
+    }
+    const base = stateAt(P, vel);
+    const deltas = looks.map((look, i) => ({
+      x: look.rendered.x - base[i].x,
+      rise: look.rendered.rise - base[i].rise,
+      scale: look.rendered.scale - base[i].scale,
+      opacity: look.rendered.opacity - base[i].opacity,
+      blur: (look.rendered.blur || 0) - base[i].blur
+    }));
+    scrub = {
+      P, vel, target: shownAnchor || 0, deltas, t0: now,
+      dragging: false, samples: [], wheelDir
+    };
+    mode = "scrub";
+    motion = null;
+  }
+
+  function paintScrub(now) {
+    const blend = 1 - ss((now - scrub.t0) / 280);
+    const base = stateAt(scrub.P, scrub.vel);
+    for (let i = 0; i < 6; i++) {
+      const look = looks[i];
+      const b = base[i];
+      const d = scrub.deltas[i];
+      look.rendered = {
+        x: b.x + d.x * blend,
+        rise: b.rise + d.rise * blend,
+        scale: b.scale + d.scale * blend,
+        opacity: clamp(b.opacity + d.opacity * blend, 0, 1),
+        blur: Math.max(0, b.blur + d.blur * blend)
+      };
+      look.el.style.zIndex = String(b.z);
+      applyLook(look);
+    }
+  }
+
+  function syncShown(user) {
+    if (!scrub || shownAnchor == null) return;
+    if (Math.abs(scrub.P - shownAnchor) > 0.54) {
+      const next = Math.round(scrub.P);
+      if (next !== shownAnchor) setShown(next, user);
+    }
+  }
+
+  function jumpTo(p, user) {
+    clearSnap();
+    anchor = p;
+    mode = "rest";
+    scrub = null;
+    motion = null;
+    setShown(p, user);
+    applyRest();
+    restartAutoplay();
+  }
+
+  function integrateSpring(dtMs) {
+    let dt = Math.min(Math.max(dtMs, 0), 250) / 1000;
+    if (dt <= 0 || !scrub) return;
+    const w = 8.5;
+    const o = scrub.P - scrub.target;
+    const c = scrub.vel + w * o;
+    const e = Math.exp(-w * dt);
+    scrub.P = scrub.target + (o + c * dt) * e;
+    scrub.vel = (scrub.vel - w * c * dt) * e;
+  }
+
+  function stepTimed(now) {
+    const t = now - motion.t0;
+    const gp = glideProgress(t);
+    const done = t >= 1030;
+    for (let i = 0; i < looks.length; i++) {
+      const look = looks[i];
+      const start = motion.starts[i];
+      const end = slotPose(look.slot);
+      const popping = motion.popping === i;
+      const wrapping = motion.wrapping[i];
+      let x = lerp(start.x, end.x, gp);
+      let rise = lerp(start.rise, end.rise, gp);
+      const scaleTarget = look.slot === 1 ? end.scale / 1.065 : end.scale;
+      let scale = lerp(start.scale, scaleTarget, gp);
+      let opacity = lerp(start.opacity, end.opacity, gp);
+      let blur = 0;
+      if (popping) {
+        const pt = clamp(t / 75, 0, 1);
+        const pe = 1 - (1 - pt) * (1 - pt);
+        scale = lerp(start.scale, 1, pe);
+        opacity = lerp(start.opacity, 1, pe);
+      }
+      if (look.slot === 1 && t >= 800) scale = lerp(scale, end.scale, ss((t - 800) / 230));
+      if (wrapping && t >= 150 && t < 690) {
+        const g = Math.sin(Math.PI * ((t - 150) / 540));
+        opacity *= 1 - 0.68 * g;
+        blur = 7 * g;
+      } else if (!wrapping && !popping && t >= 280 && t < 620) {
+        blur = 1.8 * Math.sin(Math.PI * ((t - 280) / 340));
+      }
+      if (done) {
+        x = end.x; rise = end.rise; scale = end.scale; opacity = end.opacity; blur = 0;
+      }
+      look.rendered = { x, rise, scale, opacity, blur };
+      applyLook(look);
+    }
+    if (done) {
+      mode = "rest";
+      anchor = shownAnchor;
+      motion = null;
+      applyRest();
+    }
+  }
+
+  function stepScrub(now, dtMs) {
+    if (!scrub.dragging) integrateSpring(dtMs);
+    syncShown(true);
+    if (!scrub) return;
+    if (!snapPending && !scrub.dragging && Math.abs(scrub.P - scrub.target) < 0.002 && Math.abs(scrub.vel) < 0.03) {
+      const landed = scrub.target;
+      anchor = landed;
+      mode = "rest";
+      scrub = null;
+      setShown(landed, false);
+      applyRest();
+      restartAutoplay();
+      return;
+    }
+    paintScrub(now);
+  }
+
+  function hoverLook() {
+    const slot = pointerSlot >= 0 ? pointerSlot : focusSlot;
+    if (slot < 0 || shownAnchor == null) return -1;
+    return mod(shownAnchor + slot, 6);
+  }
+
+  function stepPill(now, dtMs) {
+    const dt = clamp(dtMs, 0, 64);
+    let desired = -1;
+    const fast = mode === "scrub" && scrub && Math.abs(scrub.vel) > 0.35;
+    if (dragging || fast) desired = -1;
+    else if (mode === "timed" && motion) {
+      const t = now - motion.t0;
+      if (t < 270) desired = pillRide;
+      else if (t < 540) desired = -1;
+      else desired = hoverLook();
+    } else desired = hoverLook();
+    const wantName = desired >= 0 ? LOOKS[mod(desired, 6)].name : "";
+    const mismatch = wantName && pill.textContent !== wantName;
+    let target = 0;
+    if (!wantName) target = 0;
+    else if (mismatch && pillOpacity >= 0.05) target = 0;
+    else target = 1;
+    if (pillOpacity < 0.05 && wantName && pill.textContent !== wantName) {
+      pill.textContent = wantName;
+      pillLookShown = desired;
+    }
+    if (!wantName && pillOpacity < 0.05) pillLookShown = -1;
+    const step = dt / 150;
+    if (pillOpacity < target) pillOpacity = Math.min(target, pillOpacity + step);
+    else pillOpacity = Math.max(target, pillOpacity - step);
+    const sy = 0.35 + 0.65 * ss(pillOpacity);
+    const idx = pillLookShown >= 0 ? pillLookShown : desired;
+    if (idx >= 0 && looks[idx] && looks[idx].rendered && looks[idx].nat) {
+      const look = looks[idx];
+      const p = look.rendered;
+      const top = geo.floor - p.rise * geo.S - look.nat.h * p.scale;
+      const cx = p.x * geo.W;
+      const bottom = top - (p.scale * geo.S * 0.035 + 6);
+      const pw = pill.offsetWidth || 0;
+      const ph = pill.offsetHeight || geo.pillH || 22;
+      let x = cx - pw / 2;
+      x = clamp(x, 6, Math.max(6, geo.W - 6 - pw));
+      let y = bottom - ph;
+      if (y < 4) y = 4;
+      pill.style.transform = "translate3d(" + x + "px," + y + "px,0) scaleY(" + sy + ")";
+    }
+    pill.style.opacity = String(pillOpacity);
+  }
+
+  function stepSmooth(dtMs) {
+    if (smooth == null || reduced) return;
+    const dt = clamp(dtMs, 0, 64);
+    const max = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    smooth = clamp(smooth, 0, max);
+    const cur = scroller.scrollTop;
+    const diff = smooth - cur;
+    if (Math.abs(diff) < 1) {
+      scroller.scrollTop = smooth;
+      smooth = null;
+      return;
+    }
+    scroller.scrollTop = cur + diff * (1 - Math.exp(-dt / 70));
+  }
+
+  function stepAutoplay(now) {
+    if (!ready || reduced) return;
+    if (blocked(now)) { nextAuto = now + 2000; return; }
+    if (now >= nextAuto) beginTimed(1, false);
+  }
+
+  function frame(now) {
+    const dt = lastNow ? now - lastNow : 16;
+    lastNow = now;
+    if (mode === "timed" && motion) stepTimed(now);
+    else if (mode === "scrub" && scrub) stepScrub(now, dt);
+    else if (mode === "rest") applyRest();
+    stepSmooth(dt);
+    stepPill(now, dt);
+    stepAutoplay(now);
+    requestAnimationFrame(frame);
+  }
+
+  function scheduleSnap() {
+    snapPending = true;
+    if (snapTimer) clearTimeout(snapTimer);
+    snapTimer = setTimeout(() => {
+      snapTimer = 0;
+      if (mode !== "scrub" || !scrub || scrub.dragging) {
+        snapPending = false;
+        return;
+      }
+      const dir = scrub.wheelDir;
+      if (dir > 0) scrub.target = Math.ceil(scrub.target - 0.08);
+      else if (dir < 0) scrub.target = Math.floor(scrub.target + 0.08);
+      else scrub.target = Math.round(scrub.target);
+      snapPending = false;
+      scrub.wheelDir = 0;
+    }, 130);
+  }
+
+  function onStageWheel(e) {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    clearPanelTouch();
+    if (press || dragging) return;
+    let dx = e.deltaX;
+    let dy = e.deltaY;
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 300 : 1;
+    dx *= unit;
+    dy *= unit;
+    const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+    if (!delta) return;
+    if (reduced) {
+      let target = (shownAnchor || 0) + delta / 300;
+      if (delta > 0) target = Math.ceil(target - 0.08);
+      else target = Math.floor(target + 0.08);
+      jumpTo(target, true);
+      return;
+    }
+    if (mode !== "scrub") beginScrub();
+    const dir = Math.sign(delta);
+    if (dir && scrub.wheelDir && dir !== scrub.wheelDir) scrub.target = Math.round(scrub.P);
+    if (dir) scrub.wheelDir = dir;
+    scrub.target += delta / 300;
+    scrub.target = clamp(scrub.target, scrub.P - 6, scrub.P + 6);
+    scheduleSnap();
+    restartAutoplay();
+  }
+
+  function hitSlot(x, y) {
+    const hit = document.elementFromPoint(x, y);
+    const b = hit && hit.closest ? hit.closest(".slot") : null;
+    pointerSlot = b ? +b.dataset.k : -1;
+  }
+
+  function endPointer(e) {
+    if (!press || (e && e.pointerId != null && e.pointerId !== press.id)) return;
+    const info = press;
+    const wasDrag = info.dragging;
+    press = null;
+    pressed = false;
+    dragging = false;
+    document.body.classList.remove("dragging");
+    if (e && e.clientX != null) hitSlot(e.clientX, e.clientY);
+    if (!wasDrag || !scrub) return;
+    const t = performance.now();
+    const samples = scrub.samples || [];
+    let vel = 0;
+    if (samples.length >= 2 && t - samples[samples.length - 1].t <= 90) {
+      const a = samples[0];
+      const b = samples[samples.length - 1];
+      vel = (b.p - a.p) / (Math.max(b.t - a.t, 50) / 1000);
+    }
+    const dragged = scrub.P - info.p0;
+    const allowance = Math.min(2, 0.2 + Math.abs(dragged));
+    const flick = clamp(vel * 0.18, -allowance, allowance);
+    let target = Math.round(scrub.P + flick);
+    if (target === info.startLook && Math.abs(dragged) > 0.22) {
+      const dir = Math.sign(dragged);
+      const opposes = vel !== 0 && Math.sign(vel) !== dir;
+      if (!opposes && dir) target = info.startLook + dir;
+    }
+    const dist = target - scrub.P;
+    if (dist === 0 || vel * dist <= 0) vel = 0;
+    else {
+      const cap = 8.5 * Math.abs(dist);
+      if (Math.abs(vel) > cap) vel = Math.sign(vel) * cap;
+    }
+    scrub.dragging = false;
+    scrub.vel = vel;
+    scrub.target = target;
+    clearSnap();
+    swallowUntil = t + 80;
+    if (reduced) jumpTo(target, true);
+    restartAutoplay();
+  }
+
+  function onPointerDown(e) {
+    if (!e.isPrimary || e.button !== 0) return;
+    if (e.target.closest && e.target.closest(".tools")) return;
+    press = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dragging: false };
+    pressed = true;
+    restartAutoplay();
+  }
+
+  function onPointerMove(e) {
+    if (!press || e.pointerId !== press.id) {
+      if (!dragging && e.target && e.target.closest) {
+        const b = e.target.closest(".slot");
+        if (stage.contains(e.target)) pointerSlot = b ? +b.dataset.k : -1;
+      }
+      return;
+    }
+    if (press.dragging && e.buttons === 0) { endPointer(e); return; }
+    const dx = e.clientX - press.x0;
+    if (!press.dragging) {
+      if (Math.abs(dx) < 6) return;
+      press.dragging = true;
+      dragging = true;
+      document.body.classList.add("dragging");
+      clearSnap();
+      if (mode !== "scrub") beginScrub();
+      const sign = Math.sign(dx) || 1;
+      press.originX = press.x0 + sign * 6;
+      press.p0 = scrub.P;
+      press.startLook = Math.round(scrub.P);
+      scrub.dragging = true;
+      scrub.samples = [{ t: performance.now(), p: scrub.P }];
+      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* already released */ }
+    }
+    scrub.P = press.p0 + (e.clientX - press.originX) / oneLookPx();
+    const t = performance.now();
+    scrub.samples.push({ t, p: scrub.P });
+    while (scrub.samples.length && t - scrub.samples[0].t > 100) scrub.samples.shift();
+    if (scrub.samples.length >= 2) {
+      const a = scrub.samples[0];
+      const b = scrub.samples[scrub.samples.length - 1];
+      scrub.vel = (b.p - a.p) / (Math.max(b.t - a.t, 50) / 1000);
+    }
+    clearPanelTouch();
+  }
+
+  function cancelSmooth() { smooth = null; }
+
+  function onPanelWheel(e) {
+    if (e.ctrlKey) return;
+    if (reduced) return;
+    e.preventDefault();
+    const view = scroller.clientHeight || 1;
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? view : 1;
+    let dy = e.deltaY;
+    if (!dy) dy = e.deltaX;
+    dy *= unit;
+    const max = Math.max(0, scroller.scrollHeight - view);
+    if (smooth == null) smooth = scroller.scrollTop;
+    smooth = clamp(smooth + dy, 0, max);
+    restartAutoplay();
+  }
+
+  function playEntrance() {
+    if (entrancePlayed) return;
+    entrancePlayed = true;
+    if (reduced) {
+      document.body.classList.remove("hold");
+      return;
+    }
+    document.body.classList.remove("hold");
+    document.body.classList.add("play");
+    setTimeout(() => { document.body.classList.add("settled"); }, 2200);
+  }
+
+  function createLooks() {
+    for (let i = 0; i < LOOKS.length; i++) {
+      const data = LOOKS[i];
+      const el = document.createElement("div");
+      el.className = "look";
+      const shadow = document.createElement("div");
+      shadow.className = "shadow";
+      const canvas = document.createElement("canvas");
+      el.append(shadow, canvas);
+      looksEl.appendChild(el);
+      looks.push({
+        index: i,
+        name: data.name,
+        crop: data.crop,
+        pieces: data.pieces,
+        sc: data.sc,
+        sw: data.sw,
+        el, shadow, canvas,
+        slot: i,
+        nat: { w: 100, h: 280 },
+        rendered: { x: SLOT_X.wide[i], rise: SLOT_RISE[i], scale: SLOT_SCALE[i], opacity: 0, blur: 0 },
+        backing: -1
+      });
+    }
+  }
+
+  function loadSheet() {
+    let attempt = 0;
+    const go = () => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        sheet = img;
+        layout();
+        looksEl.classList.add("on");
+        document.body.classList.add("ready");
+        ready = true;
+        restartAutoplay();
+      };
+      img.onerror = () => {
+        attempt += 1;
+        if (attempt < 3) setTimeout(go, 700);
+      };
+      img.src = SHEET_URL;
+    };
+    go();
+  }
+
+  function markPanelTouch() {
+    lastPanelTouch = performance.now();
+    restartAutoplay();
+  }
+
+  rm.addEventListener("change", () => {
+    reduced = rm.matches;
+    if (!reduced) return;
+    document.body.classList.remove("hold");
+    document.body.classList.add("settled");
+    entrancePlayed = true;
+    cancelSmooth();
+    if (mode === "timed") {
+      mode = "rest";
+      anchor = shownAnchor || 0;
+      motion = null;
+      applyRest();
+    } else if (mode === "scrub" && scrub) {
+      jumpTo(Math.round(scrub.target), false);
+    }
+  });
+
+  stage.addEventListener("wheel", onStageWheel, { passive: false });
+  panel.addEventListener("wheel", onPanelWheel, { passive: false });
+  stage.addEventListener("pointerdown", onPointerDown);
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("pointerup", endPointer);
+  window.addEventListener("pointercancel", endPointer);
+  stage.addEventListener("pointerleave", () => { if (!press) pointerSlot = -1; });
+  slotsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".slot");
+    if (!btn) return;
+    beginTimed(+btn.dataset.k, true);
+  });
+  document.addEventListener("click", (e) => {
+    if (performance.now() > swallowUntil) return;
+    swallowUntil = 0;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+  slotBtns.forEach((btn) => {
+    btn.addEventListener("focus", () => { focusSlot = +btn.dataset.k; });
+    btn.addEventListener("blur", () => { if (focusSlot === +btn.dataset.k) focusSlot = -1; });
+  });
+  cards.addEventListener("click", (e) => {
+    if (!e.target.closest(".plus")) return;
+    bag += 1;
+    badge.hidden = false;
+    badge.textContent = String(bag);
+    bagBtn.setAttribute("aria-label", "Bag, " + bag + " " + (bag === 1 ? "item" : "items"));
+    restartAutoplay();
+  });
+  panel.addEventListener("pointerenter", () => { overPanel = true; restartAutoplay(); });
+  panel.addEventListener("pointerleave", () => { overPanel = false; restartAutoplay(); });
+  panel.addEventListener("focusin", () => restartAutoplay());
+  panel.addEventListener("focusout", () => restartAutoplay());
+  panel.addEventListener("touchstart", markPanelTouch, { passive: true });
+  panel.addEventListener("touchmove", markPanelTouch, { passive: true });
+  panel.addEventListener("touchend", markPanelTouch, { passive: true });
+  stage.addEventListener("touchstart", clearPanelTouch, { passive: true });
+  stage.addEventListener("touchmove", clearPanelTouch, { passive: true });
+  stage.addEventListener("touchend", clearPanelTouch, { passive: true });
+  scroller.addEventListener("scroll", () => { updateThumb(); restartAutoplay(); }, { passive: true });
+  document.addEventListener("keydown", cancelSmooth);
+  scroller.addEventListener("touchstart", cancelSmooth, { passive: true });
+  document.addEventListener("visibilitychange", () => restartAutoplay());
+
+  track.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    e.preventDefault();
+    cancelSmooth();
+    try { track.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    thumbDrag = { id: e.pointerId, y: e.clientY, scroll: scroller.scrollTop };
+    restartAutoplay();
+  });
+  track.addEventListener("pointermove", (e) => {
+    if (!thumbDrag || e.pointerId !== thumbDrag.id) return;
+    const view = scroller.clientHeight || 1;
+    const content = scroller.scrollHeight;
+    scroller.scrollTop = thumbDrag.scroll + (e.clientY - thumbDrag.y) * content / view;
+  });
+  function endThumb(e) {
+    if (!thumbDrag || (e && e.pointerId !== thumbDrag.id)) return;
+    thumbDrag = null;
+  }
+  track.addEventListener("pointerup", endThumb);
+  track.addEventListener("pointercancel", endThumb);
+
+  createLooks();
+  layout();
+  setShown(0, false);
+  if (reduced) {
+    document.body.classList.remove("hold");
+    entrancePlayed = true;
+  }
+  loadSheet();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { layout(); playEntrance(); });
+  } else playEntrance();
+  setTimeout(() => {
+    if (!entrancePlayed) document.body.classList.remove("hold");
+  }, 2500);
+  new ResizeObserver(() => scheduleLayout()).observe(stage);
+  const refit = () => { fitAll(); updateThumb(); };
+  new ResizeObserver(refit).observe(scroller);
+  new ResizeObserver(refit).observe(cards);
+  window.addEventListener("resize", scheduleLayout);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleLayout);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
