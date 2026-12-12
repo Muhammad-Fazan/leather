@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cart | TARROW</title>
+<meta name="description" content="Your TARROW cart. Pay by cash on delivery.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Manrope:wght@400;600;700&amp;display=swap">
+<style>
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2");
+}
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2") format("woff2");
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  min-height: 100%;
+  background: #f7f6f4;
+  color: #1c1c1c;
+  font-family: Manrope, system-ui, sans-serif;
+}
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  height: 64px;
+  padding: 0 12px;
+  background: rgba(247, 246, 244, .92);
+  backdrop-filter: blur(10px);
+}
+.wordmark {
+  justify-self: center;
+  font-weight: 700;
+  letter-spacing: .18em;
+  font-size: 15px;
+}
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.icon-btn svg { width: 22px; height: 22px; }
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #3d6f8f;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+.badge[hidden] { display: none; }
+.page {
+  width: min(520px, 100%);
+  margin: 0 auto;
+  padding: 8px 22px 48px;
+}
+h1 {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: 48px;
+  text-align: center;
+  letter-spacing: -.03em;
+  margin: 12px 0 22px;
+}
+.ship {
+  margin-bottom: 22px;
+}
+.ship strong {
+  display: block;
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.rail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rail-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: #e4e1dc;
+  overflow: hidden;
+}
+.rail-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #6aaa5a;
+}
+.rail-pct { font-size: 13px; color: #6d6a66; }
+.continue {
+  display: block;
+  width: min(240px, 100%);
+  margin: 0 auto 28px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1.5px solid #1c1c1c;
+  text-align: center;
+  line-height: 45px;
+  font-size: 16px;
+}
+.items { list-style: none; padding: 0; }
+.item {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid #eceae6;
+}
+.thumb {
+  position: relative;
+  height: 104px;
+  border-radius: 4px;
+  background: #eceae6;
+  overflow: hidden;
+}
+.shot {
+  position: absolute;
+  background-image: url("pack.webp");
+  background-repeat: no-repeat;
+}
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+}
+.name { font-size: 15px; line-height: 1.35; font-weight: 600; }
+.size { color: #6d6a66; font-weight: 500; }
+.remove { font-size: 22px; line-height: 1; color: #8a8681; padding: 0 2px; }
+.item-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+.qty { display: flex; align-items: center; gap: 14px; font-size: 18px; }
+.qty button { width: 28px; height: 28px; font-size: 20px; }
+.line { font-weight: 600; }
+.coupon { margin-top: 18px; }
+.coupon input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #ddd9d3;
+  border-radius: 8px;
+  padding: 0 14px;
+  background: #fff;
+}
+.coupon button, .proceed, .cod, .place {
+  width: 100%;
+  height: 50px;
+  margin-top: 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+.coupon button, .proceed { background: #2E3754; }
+.cod, .place { background: #874839; }
+.totals {
+  margin-top: 28px;
+  padding: 22px 18px 18px;
+  border: 1px solid #eceae6;
+  border-radius: 16px;
+  background: #fff;
+}
+.totals h2 {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #eee;
+  font-size: 14px;
+  letter-spacing: .04em;
+}
+.row span:first-child { letter-spacing: .12em; font-weight: 700; }
+.ship-note { font-weight: 500; letter-spacing: 0; color: #444; }
+.note {
+  margin-top: 14px;
+  text-align: center;
+  color: #6d6a66;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.empty {
+  text-align: center;
+  padding: 28px 0 12px;
+  color: #6d6a66;
+}
+.done { text-align: center; padding: 36px 8px; }
+.done h1 { margin-bottom: 10px; }
+.done p { color: #6d6a66; line-height: 1.5; margin-bottom: 22px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="icon-btn" href="./" aria-label="Back to looks">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  </a>
+  <a class="wordmark" href="./">TARROW</a>
+  <a class="icon-btn" href="./cart.html" aria-label="Cart">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5 H19.5 L20.8 22.5 H3.2 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 10 V5.8 A4 4 0 0 1 16 5.8 V10" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+    <span class="badge" id="badge" hidden>0</span>
+  </a>
+</header>
+<main class="page" id="page"></main>
+<script src="cart.js"></script>
+<script>
+(function () {
+  var page = document.getElementById("page");
+  var badge = document.getElementById("badge");
+  var step = "cart";
+  var couponNote = "";
+
+  function fitShot(shot) {
+    var pack = shot.parentElement;
+    var aw = pack.clientWidth;
+    var ah = pack.clientHeight;
+    var box = shot._box;
+    if (!box || aw < 2 || ah < 2) return;
+    var x = box[0], y = box[1], bw = box[2], bh = box[3];
+    var ex = x - 0.045 * bw;
+    var ey = y - 0.035 * bh;
+    var ew = bw * 1.09;
+    var eh = bh * 1.07;
+    var k = Math.min((aw * 0.86) / Math.max(bw, 470), (ah * 0.86) / Math.max(bh, 540));
+    var dw = ew * k;
+    var dh = eh * k;
+    shot.style.width = dw + "px";
+    shot.style.height = dh + "px";
+    shot.style.left = ((aw - dw) / 2) + "px";
+    shot.style.top = ((ah - dh) / 2) + "px";
+    shot.style.backgroundSize = (3200 * k) + "px " + (2560 * k) + "px";
+    shot.style.backgroundPosition = (-ex * k) + "px " + (-ey * k) + "px";
+  }
+
+  function syncBadge(n) {
+    badge.hidden = n < 1;
+    badge.textContent = String(n);
+    badge.parentElement.setAttribute("aria-label", "Cart, " + n + (n === 1 ? " item" : " items"));
+  }
+
+  function render() {
+    var items = TarrowCart.read();
+    var n = TarrowCart.count(items);
+    syncBadge(n);
+    if (step === "done") {
+      page.innerHTML = '<div class="done"><h1>Order placed</h1><p>Cash on delivery. Pay when the order arrives.</p><a class="continue" href="./">Continue shopping</a></div>';
+      return;
+    }
+    if (!items.length) {
+      step = "cart";
+      page.innerHTML = '<h1>Cart</h1><p class="empty">Your cart is empty.</p><a class="continue" href="./">Continue shopping</a>';
+      return;
+    }
+    var list = items.map(function (item) {
+      return '<li class="item">' +
+        '<div class="thumb"><div class="shot" data-box="' + item.box.join(",") + '"></div></div>' +
+        '<div><div class="item-top"><p class="name">' + item.name + ' <span class="size">- ' + item.size + '</span></p>' +
+        '<button type="button" class="remove" data-remove="' + item.id + '" aria-label="Remove ' + item.name + '">×</button></div>' +
+        '<div class="item-bot"><div class="qty"><button type="button" data-qty="-1" data-id="' + item.id + '" aria-label="Decrease quantity">−</button><span>' + item.qty + '</span><button type="button" data-qty="1" data-id="' + item.id + '" aria-label="Increase quantity">+</button></div>' +
+        '<p class="line">' + TarrowCart.money(item.price * item.qty) + '</p></div></div></li>';
+    }).join("");
+    var sum = TarrowCart.money(TarrowCart.total(items));
+    var pay = step === "pay"
+      ? '<p class="note">Cash on delivery. Pay when the order arrives.</p><button class="place" type="button" id="place">Place order</button>'
+      : '<button class="proceed" type="button" id="proceed">Proceed to checkout</button><button class="cod" type="button" id="cod">Cash on delivery</button>';
+    page.innerHTML =
+      '<h1>Cart</h1>' +
+      '<div class="ship"><strong>You\'ve got free shipping!</strong><div class="rail"><div class="rail-track"><span class="rail-fill"></span></div><span class="rail-pct">100%</span></div></div>' +
+      '<a class="continue" href="./">Continue shopping</a>' +
+      '<ul class="items">' + list + '</ul>' +
+      '<form class="coupon" id="coupon"><input name="code" placeholder="Coupon:" autocomplete="off"><button type="submit">Apply coupon</button>' +
+      (couponNote ? '<p class="note">' + couponNote + '</p>' : '') + '</form>' +
+      '<section class="totals"><h2>Basket totals</h2>' +
+      '<div class="row"><span>SUBTOTAL</span><span>' + sum + '</span></div>' +
+      '<div class="row"><span>SHIPMENT</span><span class="ship-note">Free delivery</span></div>' +
+      '<div class="row"><span>TOTAL</span><span>' + sum + '</span></div>' +
+      pay + '</section>';
+    page.querySelectorAll(".shot").forEach(function (shot) {
+      shot._box = shot.dataset.box.split(",").map(Number);
+      fitShot(shot);
+    });
+  }
+
+  page.addEventListener("click", function (e) {
+    var removeBtn = e.target.closest("[data-remove]");
+    var qtyBtn = e.target.closest("[data-qty]");
+    if (removeBtn) {
+      TarrowCart.remove(removeBtn.dataset.remove);
+      return;
+    }
+    if (qtyBtn) {
+      var items = TarrowCart.read();
+      var current = 1;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === qtyBtn.dataset.id) current = items[i].qty;
+      }
+      TarrowCart.setQty(qtyBtn.dataset.id, current + Number(qtyBtn.dataset.qty));
+      return;
+    }
+    if (e.target.id === "proceed" || e.target.id === "cod") {
+      step = "pay";
+      render();
+      var place = document.getElementById("place");
+      if (place) place.focus();
+      return;
+    }
+    if (e.target.id === "place") {
+      TarrowCart.clear();
+      step = "done";
+      render();
+    }
+  });
+
+  page.addEventListener("submit", function (e) {
+    if (e.target.id !== "coupon") return;
+    e.preventDefault();
+    var code = new FormData(e.target).get("code");
+    couponNote = code && String(code).trim()
+      ? "Coupons aren’t available with cash on delivery."
+      : "Enter a coupon code.";
+    render();
+  });
+
+  window.addEventListener("tarrow-cart", render);
+  render();
+})();
+</script>
+</body>
+</html>

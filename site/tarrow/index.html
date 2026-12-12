@@ -451,6 +451,133 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .flyer.go { transition: transform .68s cubic-bezier(.22,.7,.2,1), opacity .68s ease; }
 .badge.pop { animation: badge-pop .35s ease; }
 @keyframes badge-pop { from { transform: scale(.55); } to { transform: scale(1); } }
+.cart-shade, .cart-drawer {
+  position: fixed;
+  z-index: 90;
+}
+.cart-shade {
+  inset: 0;
+  background: rgba(37, 41, 52, .28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .38s ease;
+}
+.cart-shade.open { opacity: 1; pointer-events: auto; }
+.cart-drawer {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(280px, 33.333vw, 480px);
+  background: #f7f6f4;
+  color: #1c1c1c;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .42s cubic-bezier(.22, .7, .2, 1);
+  box-shadow: -12px 0 40px rgba(37, 41, 52, .12);
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-shade[hidden], .cart-drawer[hidden] { display: none; }
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 18px 8px;
+}
+.cart-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Instrument Serif", serif;
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+.cart-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: #3d6f8f;
+  color: #fff;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.cart-count[hidden] { display: none; }
+.cart-x { font-size: 28px; line-height: 1; color: #6d6a66; padding: 4px; }
+.cart-body { flex: 1; overflow: auto; padding: 8px 18px 12px; }
+.cart-items { list-style: none; padding: 0; }
+.cart-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #eceae6;
+}
+.cart-thumb {
+  position: relative;
+  height: 90px;
+  background: #eceae6;
+  overflow: hidden;
+}
+.cart-shot {
+  position: absolute;
+  background-image: url("pack.webp");
+  background-repeat: no-repeat;
+}
+.cart-item-top { display: flex; justify-content: space-between; gap: 8px; }
+.cart-name { font-size: 14px; font-weight: 650; line-height: 1.35; }
+.cart-size { color: #6d6a66; font-weight: 500; }
+.cart-remove { font-size: 20px; line-height: 1; color: #8a8681; }
+.cart-item-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.cart-qty { display: flex; align-items: center; gap: 12px; }
+.cart-qty button { width: 24px; height: 24px; font-size: 18px; }
+.cart-line { font-weight: 700; }
+.cart-foot { padding: 8px 18px 22px; }
+.cart-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  padding: 8px 0 12px;
+}
+.cart-ship { margin-bottom: 14px; }
+.cart-ship strong { display: block; font-size: 14px; margin-bottom: 8px; }
+.cart-rail { display: flex; align-items: center; gap: 8px; }
+.cart-track { flex: 1; height: 7px; border-radius: 99px; background: #e4e1dc; overflow: hidden; }
+.cart-fill { display: block; height: 100%; width: 100%; background: #6aaa5a; }
+.cart-pct { font-size: 12px; color: #6d6a66; }
+.cart-go, .cart-place {
+  width: 100%;
+  height: 48px;
+  border-radius: 999px;
+  background: #2E3754;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 650;
+}
+.cart-place { background: #874839; }
+.cart-back {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  text-align: center;
+  color: #6d6a66;
+  font-size: 14px;
+}
+.cart-empty, .cart-note { color: #6d6a66; line-height: 1.45; }
+.cart-empty { padding: 28px 0 8px; }
+.cart-note { margin-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .cart-shade, .cart-drawer { transition: none; }
+}
 @media (max-width: 540px), (max-aspect-ratio: 1.15) {
   .viewer { grid-template-columns: 1fr; grid-template-rows: minmax(0, 46%) minmax(0, 54%); }
   .viewer-info { align-self: stretch; width: auto; max-height: 100%; overflow: auto; padding: 8px 20px 20px; }
@@ -598,6 +725,16 @@ body.settled .count {
     </div>
   </div>
 </div>
+<div class="cart-shade" id="cart-shade" hidden></div>
+<aside class="cart-drawer" id="cart-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h2 class="cart-title" id="cart-title">Cart <span class="cart-count" id="cart-count">0</span></h2>
+    <button class="cart-x" id="cart-x" type="button" aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-foot" id="cart-foot"></div>
+</aside>
+<script src="cart.js"></script>
 <script>
 (function () {
   const SHEET_URL = "models.webp";
@@ -671,6 +808,12 @@ body.settled .count {
   const viewerFoot = document.getElementById("viewer-foot-name");
   const viewerAdd = document.getElementById("viewer-add");
   const addText = viewerAdd.querySelector(".add-text");
+  const cartShade = document.getElementById("cart-shade");
+  const cartDrawer = document.getElementById("cart-drawer");
+  const cartBody = document.getElementById("cart-body");
+  const cartFoot = document.getElementById("cart-foot");
+  const cartCount = document.getElementById("cart-count");
+  let cartStep = "items";
 
   const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = rm.matches;
@@ -1804,14 +1947,104 @@ body.settled .count {
     if (viewerReturn) viewerReturn.focus();
   }
 
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  function cartIsPage() {
+    const w = window.innerWidth;
+    const h = window.innerHeight || 1;
+    return w <= 540 || w / h <= 1.15;
+  }
+
+  function syncBadge(pop) {
+    const n = TarrowCart.count();
+    bag = n;
+    badge.hidden = n < 1;
+    badge.textContent = String(n);
+    cartCount.hidden = n < 1;
+    cartCount.textContent = String(n);
+    if (pop && n > 0) {
+      badge.classList.remove("pop");
+      void badge.offsetWidth;
+      badge.classList.add("pop");
+    }
+    bagBtn.setAttribute("aria-label", "Cart, " + n + " " + (n === 1 ? "item" : "items"));
+  }
+
+  function fitCartShots() {
+    cartBody.querySelectorAll(".cart-shot").forEach((shot) => {
+      shot._box = shot.dataset.box.split(",").map(Number);
+      fitShot(shot);
+    });
+  }
+
+  function renderCartDrawer() {
+    const items = TarrowCart.read();
+    if (!items.length && cartStep !== "done") cartStep = "items";
+    if (!items.length && cartStep !== "done") {
+      cartBody.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+      cartFoot.innerHTML = '<button class="cart-go" type="button" data-cart-close>Continue shopping</button>';
+      return;
+    }
+    if (cartStep === "done") {
+      cartBody.innerHTML = '<p class="cart-empty">Order placed.</p><p class="cart-note">Cash on delivery. Pay when the order arrives.</p>';
+      cartFoot.innerHTML = '<button class="cart-go" type="button" data-cart-close>Continue shopping</button>';
+      return;
+    }
+    cartBody.innerHTML = '<ul class="cart-items">' + items.map((item) => {
+      const id = esc(item.id);
+      return '<li class="cart-item"><div class="cart-thumb"><div class="cart-shot" data-box="' + item.box.join(",") + '"></div></div><div><div class="cart-item-top"><p class="cart-name">' + esc(item.name) + ' <span class="cart-size">- ' + esc(item.size) + '</span></p><button class="cart-remove" type="button" data-remove="' + id + '" aria-label="Remove ' + esc(item.name) + '">×</button></div><div class="cart-item-bot"><div class="cart-qty"><button type="button" data-qty="-1" data-id="' + id + '" aria-label="Decrease quantity">−</button><span>' + item.qty + '</span><button type="button" data-qty="1" data-id="' + id + '" aria-label="Increase quantity">+</button></div><p class="cart-line">' + TarrowCart.money(item.price * item.qty) + '</p></div></div></li>';
+    }).join("") + "</ul>";
+    const sum = TarrowCart.money(TarrowCart.total(items));
+    if (cartStep === "pay") {
+      cartFoot.innerHTML = '<p class="cart-note">Cash on delivery. Pay when the order arrives.</p><button class="cart-place" type="button" data-place>Place order</button><button class="cart-back" type="button" data-cart-back>Back</button>';
+    } else {
+      cartFoot.innerHTML = '<div class="cart-sub"><strong>Subtotal</strong><span>' + sum + '</span></div><div class="cart-ship"><strong>You\'ve got free shipping!</strong><div class="cart-rail"><div class="cart-track"><span class="cart-fill"></span></div><span class="cart-pct">100%</span></div></div><button class="cart-go" type="button" data-checkout>Checkout</button>';
+    }
+    fitCartShots();
+  }
+
+  function openCartDrawer() {
+    cartShade.hidden = false;
+    cartDrawer.hidden = false;
+    renderCartDrawer();
+    const show = () => {
+      cartShade.classList.add("open");
+      cartDrawer.classList.add("open");
+      fitCartShots();
+    };
+    if (reduced) show();
+    else requestAnimationFrame(show);
+    document.getElementById("cart-x").focus();
+  }
+
+  function closeCartDrawer() {
+    cartShade.classList.remove("open");
+    cartDrawer.classList.remove("open");
+    window.setTimeout(() => {
+      if (cartDrawer.classList.contains("open")) return;
+      cartShade.hidden = true;
+      cartDrawer.hidden = true;
+      if (cartStep === "done") cartStep = "items";
+    }, reduced ? 0 : 440);
+  }
+
   function commitBag() {
-    bag += 1;
-    badge.hidden = false;
-    badge.textContent = String(bag);
-    badge.classList.remove("pop");
-    void badge.offsetWidth;
-    badge.classList.add("pop");
-    bagBtn.setAttribute("aria-label", "Bag, " + bag + " " + (bag === 1 ? "item" : "items"));
+    const name = pieceList()[viewerIndex];
+    const product = PRODUCTS[name];
+    const sizeBtn = viewer.querySelector(".viewer-sizes button.on");
+    if (product) {
+      TarrowCart.add({
+        name: product.name,
+        price: product.price,
+        size: sizeBtn ? sizeBtn.dataset.size : "S",
+        box: product.box
+      });
+    }
+    syncBadge(true);
     adding = false;
     viewerAdd.classList.remove("busy");
     viewerAdd.disabled = false;
@@ -1886,8 +2119,55 @@ body.settled .count {
   viewerAdd.addEventListener("click", addFromViewer);
   document.getElementById("viewer-more").addEventListener("click", () => viewerAdd.focus());
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !viewer.hidden) closeViewer();
+    if (e.key !== "Escape") return;
+    if (!cartDrawer.hidden) { closeCartDrawer(); return; }
+    if (!viewer.hidden) closeViewer();
   });
+  bagBtn.addEventListener("click", () => {
+    if (cartIsPage()) {
+      location.href = "cart.html";
+      return;
+    }
+    if (cartDrawer.classList.contains("open")) closeCartDrawer();
+    else openCartDrawer();
+  });
+  cartShade.addEventListener("click", closeCartDrawer);
+  document.getElementById("cart-x").addEventListener("click", closeCartDrawer);
+  cartDrawer.addEventListener("click", (e) => {
+    const removeBtn = e.target.closest("[data-remove]");
+    const qtyBtn = e.target.closest("[data-qty]");
+    if (removeBtn) {
+      TarrowCart.remove(removeBtn.dataset.remove);
+      return;
+    }
+    if (qtyBtn) {
+      const id = qtyBtn.dataset.id;
+      const item = TarrowCart.read().find((entry) => entry.id === id);
+      TarrowCart.setQty(id, (item ? item.qty : 1) + Number(qtyBtn.dataset.qty));
+      return;
+    }
+    if (e.target.closest("[data-checkout]")) {
+      cartStep = "pay";
+      renderCartDrawer();
+      return;
+    }
+    if (e.target.closest("[data-cart-back]")) {
+      cartStep = "items";
+      renderCartDrawer();
+      return;
+    }
+    if (e.target.closest("[data-place]")) {
+      cartStep = "done";
+      TarrowCart.clear();
+      return;
+    }
+    if (e.target.closest("[data-cart-close]")) closeCartDrawer();
+  });
+  window.addEventListener("tarrow-cart", () => {
+    syncBadge(false);
+    if (!cartDrawer.hidden) renderCartDrawer();
+  });
+  syncBadge(false);
   panel.addEventListener("pointerenter", () => { overPanel = true; restartAutoplay(); });
   panel.addEventListener("pointerleave", () => { overPanel = false; restartAutoplay(); });
   panel.addEventListener("focusin", () => restartAutoplay());
