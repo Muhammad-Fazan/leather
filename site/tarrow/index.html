@@ -1469,10 +1469,9 @@ body.settled .count {
     scroller.scrollTop = cur + diff * (1 - Math.exp(-dt / 70));
   }
 
-  function stepAutoplay(now) {
-    if (!ready || reduced) return;
-    if (blocked(now)) { nextAuto = now + 2000; return; }
-    if (now >= nextAuto) beginTimed(1, false);
+  function stepAutoplay() {
+    // Looks stay still while the customer is on the screen.
+    // They move only when the customer drags, scrolls, or taps one.
   }
 
   function frame(now) {
