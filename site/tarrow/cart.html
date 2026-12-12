@@ -43,7 +43,15 @@ body.closing {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-100%, 0, 0); }
 }
-html.sheet body { animation: none; }
+html.sheet, html.sheet body {
+  height: auto;
+  min-height: 100%;
+}
+html.sheet body {
+  animation: none;
+  overflow: visible;
+  touch-action: pan-y;
+}
 @media (prefers-reduced-motion: reduce) {
   body, body.closing { animation: none; }
 }
@@ -191,17 +199,120 @@ h1 {
   padding: 0 14px;
   background: #fff;
 }
-.coupon button, .proceed, .cod, .place {
+.coupon button, .proceed, .place {
   width: 100%;
-  height: 50px;
+  height: 52px;
   margin-top: 12px;
   border-radius: 999px;
+  background: #2E3754;
   color: #fff;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 650;
 }
-.coupon button, .proceed { background: #2E3754; }
-.cod, .place { background: #874839; }
+.checkout-title {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: 42px;
+  text-align: center;
+  letter-spacing: -.03em;
+  margin: 6px 0 18px;
+}
+.disclosure {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 16px 14px;
+  border-radius: 6px;
+  background: #f0eeeb;
+  text-align: center;
+  line-height: 1.45;
+  font-size: 15px;
+}
+.back-cart {
+  display: block;
+  width: 100%;
+  margin: 4px 0 26px;
+  text-align: center;
+  font-size: 15px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 4px;
+  font-family: "Instrument Serif", serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ddd9d3;
+}
+.field { display: block; margin-top: 12px; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  border: 1px solid #d7d7d7;
+  border-radius: 6px;
+  background: #fff;
+  padding: 15px 14px;
+  font-size: 15px;
+}
+.field select { color: #1c1c1c; }
+.field select:invalid { color: #9b9b9b; }
+.field select option { color: #1c1c1c; }
+.field textarea { min-height: 110px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #9b9b9b; }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #c23b2e; }
+.form-error {
+  margin: 0 0 8px;
+  color: #c23b2e;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.order-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid #eceae6;
+}
+.order-item .thumb { height: 84px; }
+.qbadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background: #6d6a66;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.paybox {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #1c1c1c;
+  border-radius: 4px;
+}
+.payopt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.payopt input { width: 18px; height: 18px; accent-color: #1c1c1c; }
+.paynote {
+  margin-top: 10px;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.45;
+}
 .totals {
   margin-top: 28px;
   padding: 22px 18px 18px;
@@ -263,6 +374,18 @@ h1 {
   var badge = document.getElementById("badge");
   var step = "cart";
   var couponNote = "";
+  var showCoupon = false;
+  var formError = "";
+  var details = {
+    email: "", first: "", last: "", country: "", street: "",
+    apt: "", city: "", county: "", postcode: "", phone: "", notes: ""
+  };
+  var COUNTRIES = [
+    "Pakistan", "United Kingdom", "United States", "United Arab Emirates",
+    "Saudi Arabia", "Canada", "Australia", "India", "Germany", "France",
+    "Italy", "Spain", "Netherlands", "Ireland", "Qatar", "Kuwait", "Oman",
+    "Bahrain", "Turkey", "Malaysia", "Singapore", "South Africa"
+  ];
 
   function fitShot(shot) {
     var pack = shot.parentElement;
@@ -284,6 +407,35 @@ h1 {
     shot.style.top = ((ah - dh) / 2) + "px";
     shot.style.backgroundSize = (3200 * k) + "px " + (2560 * k) + "px";
     shot.style.backgroundPosition = (-ex * k) + "px " + (-ey * k) + "px";
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+
+  function emailOk(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value).trim());
+  }
+
+  function scrollTop() {
+    var scroller = document.scrollingElement || document.documentElement;
+    scroller.scrollTop = 0;
+  }
+
+  function inputField(name, placeholder, required, autocomplete, type) {
+    var value = details[name];
+    var bad = formError && required && (name === "email" ? !emailOk(value) : !String(value).trim());
+    return '<label class="field' + (bad ? " invalid" : "") + '"><input name="' + name + '" type="' + (type || "text") + '" value="' + esc(value) + '" placeholder="' + placeholder + '" autocomplete="' + autocomplete + '"' + (required ? " required" : "") + "></label>";
+  }
+
+  function countryField() {
+    var bad = formError && !String(details.country).trim();
+    var options = '<option value="">Select a country / region</option>' + COUNTRIES.map(function (name) {
+      return '<option value="' + esc(name) + '"' + (details.country === name ? " selected" : "") + ">" + esc(name) + "</option>";
+    }).join("");
+    return '<label class="field' + (bad ? " invalid" : "") + '"><select name="country" autocomplete="country" required>' + options + "</select></label>";
   }
 
   function syncBadge(n) {
@@ -308,27 +460,61 @@ h1 {
     var list = items.map(function (item) {
       return '<li class="item">' +
         '<div class="thumb"><div class="shot" data-box="' + item.box.join(",") + '"></div></div>' +
-        '<div><div class="item-top"><p class="name">' + item.name + ' <span class="size">- ' + item.size + '</span></p>' +
+        '<div><div class="item-top"><p class="name">' + esc(item.name) + ' <span class="size">- ' + esc(item.size) + '</span></p>' +
         '<button type="button" class="remove" data-remove="' + item.id + '" aria-label="Remove ' + item.name + '">×</button></div>' +
         '<div class="item-bot"><div class="qty"><button type="button" data-qty="-1" data-id="' + item.id + '" aria-label="Decrease quantity">−</button><span>' + item.qty + '</span><button type="button" data-qty="1" data-id="' + item.id + '" aria-label="Increase quantity">+</button></div>' +
         '<p class="line">' + TarrowCart.money(item.price * item.qty) + '</p></div></div></li>';
     }).join("");
     var sum = TarrowCart.money(TarrowCart.total(items));
-    var pay = step === "pay"
-      ? '<p class="note">Cash on delivery. Pay when the order arrives.</p><button class="place" type="button" id="place">Place order</button>'
-      : '<button class="proceed" type="button" id="proceed">Proceed to checkout</button><button class="cod" type="button" id="cod">Cash on delivery</button>';
-    page.innerHTML =
-      '<h1>Cart</h1>' +
-      '<div class="ship"><strong>You\'ve got free shipping!</strong><div class="rail"><div class="rail-track"><span class="rail-fill"></span></div><span class="rail-pct">100%</span></div></div>' +
-      '<a class="continue" href="./">Continue shopping</a>' +
-      '<ul class="items">' + list + '</ul>' +
-      '<form class="coupon" id="coupon"><input name="code" placeholder="Coupon:" autocomplete="off"><button type="submit">Apply coupon</button>' +
-      (couponNote ? '<p class="note">' + couponNote + '</p>' : '') + '</form>' +
-      '<section class="totals"><h2>Basket totals</h2>' +
-      '<div class="row"><span>SUBTOTAL</span><span>' + sum + '</span></div>' +
-      '<div class="row"><span>SHIPMENT</span><span class="ship-note">Free delivery</span></div>' +
-      '<div class="row"><span>TOTAL</span><span>' + sum + '</span></div>' +
-      pay + '</section>';
+    if (step === "checkout") {
+      var orders = items.map(function (item) {
+        return '<li class="order-item"><div class="thumb"><div class="shot" data-box="' + item.box.join(",") + '"></div><span class="qbadge">× ' + item.qty + '</span></div><div><p class="name">' + esc(item.name) + '</p><p class="size">' + esc(item.size) + '</p></div><p class="line">' + TarrowCart.money(item.price * item.qty) + '</p></li>';
+      }).join("");
+      page.innerHTML =
+        '<h1 class="checkout-title">Checkout</h1>' +
+        '<button class="disclosure" type="button" id="show-coupon">Have a coupon?<br>Click here to enter your code</button>' +
+        (showCoupon
+          ? '<form class="coupon" id="coupon"><input name="code" placeholder="Coupon code" autocomplete="off"><button type="submit">Apply coupon</button>' +
+            (couponNote ? '<p class="note">' + esc(couponNote) + '</p>' : '') + '</form>'
+          : '') +
+        '<button class="back-cart" type="button" id="back-cart">‹ Back to cart</button>' +
+        '<form id="checkout" novalidate>' +
+        '<h2 class="section-title">Billing details</h2>' +
+        (formError ? '<p class="form-error">' + esc(formError) + '</p>' : '') +
+        inputField("email", "Email address *", true, "email", "email") +
+        inputField("first", "First name *", true, "given-name") +
+        inputField("last", "Last name *", true, "family-name") +
+        countryField() +
+        inputField("street", "Street address *", true, "address-line1") +
+        inputField("apt", "Flat, suite, unit, etc. (optional)", false, "address-line2") +
+        inputField("city", "Town / City *", true, "address-level2") +
+        inputField("county", "County (optional)", false, "address-level1") +
+        inputField("postcode", "Postcode *", true, "postal-code") +
+        inputField("phone", "Phone *", true, "tel", "tel") +
+        '<h2 class="section-title">Additional information</h2>' +
+        '<label class="field"><textarea name="notes" placeholder="Order notes (optional)">' + esc(details.notes) + '</textarea></label>' +
+        '<h2 class="section-title">Your order</h2>' +
+        '<ul class="items">' + orders + '</ul>' +
+        '<div class="row"><span>SUBTOTAL</span><span>' + sum + '</span></div>' +
+        '<div class="row"><span>SHIPMENT</span><span class="ship-note">Free delivery</span></div>' +
+        '<div class="row"><span>TOTAL</span><span>' + sum + '</span></div>' +
+        '<section class="paybox"><label class="payopt"><input type="radio" name="pay" value="cod" checked> Cash on delivery</label><p class="paynote">Pay with cash when your order arrives.</p></section>' +
+        '<button class="place" type="submit">Place order</button>' +
+        '</form>';
+    } else {
+      page.innerHTML =
+        '<h1>Cart</h1>' +
+        '<div class="ship"><strong>You\'ve got free shipping!</strong><div class="rail"><div class="rail-track"><span class="rail-fill"></span></div><span class="rail-pct">100%</span></div></div>' +
+        '<a class="continue" href="./">Continue shopping</a>' +
+        '<ul class="items">' + list + '</ul>' +
+        '<form class="coupon" id="coupon"><input name="code" placeholder="Coupon code" autocomplete="off"><button type="submit">Apply coupon</button>' +
+        (couponNote ? '<p class="note">' + esc(couponNote) + '</p>' : '') + '</form>' +
+        '<section class="totals"><h2>Basket totals</h2>' +
+        '<div class="row"><span>SUBTOTAL</span><span>' + sum + '</span></div>' +
+        '<div class="row"><span>SHIPMENT</span><span class="ship-note">Free delivery</span></div>' +
+        '<div class="row"><span>TOTAL</span><span>' + sum + '</span></div>' +
+        '<button class="proceed" type="button" id="proceed">Proceed to checkout</button></section>';
+    }
     page.querySelectorAll(".shot").forEach(function (shot) {
       shot._box = shot.dataset.box.split(",").map(Number);
       fitShot(shot);
@@ -351,28 +537,64 @@ h1 {
       TarrowCart.setQty(qtyBtn.dataset.id, current + Number(qtyBtn.dataset.qty));
       return;
     }
-    if (e.target.id === "proceed" || e.target.id === "cod") {
-      step = "pay";
+    if (e.target.id === "proceed") {
+      step = "checkout";
+      formError = "";
       render();
-      var place = document.getElementById("place");
-      if (place) place.focus();
+      scrollTop();
       return;
     }
-    if (e.target.id === "place") {
-      TarrowCart.clear();
-      step = "done";
+    if (e.target.id === "back-cart") {
+      step = "cart";
+      formError = "";
+      render();
+      scrollTop();
+      return;
+    }
+    if (e.target.id === "show-coupon") {
+      showCoupon = !showCoupon;
       render();
     }
   });
 
+  page.addEventListener("input", function (e) {
+    var el = e.target;
+    if (!el.name || !Object.prototype.hasOwnProperty.call(details, el.name)) return;
+    details[el.name] = el.value;
+  });
+
   page.addEventListener("submit", function (e) {
-    if (e.target.id !== "coupon") return;
+    if (e.target.id === "coupon") {
+      e.preventDefault();
+      var code = new FormData(e.target).get("code");
+      couponNote = code && String(code).trim()
+        ? "Coupons aren’t available with cash on delivery."
+        : "Enter a coupon code.";
+      render();
+      return;
+    }
+    if (e.target.id !== "checkout") return;
     e.preventDefault();
-    var code = new FormData(e.target).get("code");
-    couponNote = code && String(code).trim()
-      ? "Coupons aren’t available with cash on delivery."
-      : "Enter a coupon code.";
+    var data = new FormData(e.target);
+    Object.keys(details).forEach(function (key) {
+      details[key] = String(data.get(key) || "");
+    });
+    var required = ["email", "first", "last", "country", "street", "city", "postcode", "phone"];
+    var missing = required.some(function (key) {
+      return key === "email" ? !emailOk(details.email) : !details[key].trim();
+    });
+    if (missing) {
+      formError = "Please complete the required billing details.";
+      render();
+      var bad = page.querySelector(".field.invalid input, .field.invalid select");
+      if (bad) bad.focus();
+      return;
+    }
+    formError = "";
+    TarrowCart.clear();
+    step = "done";
     render();
+    scrollTop();
   });
 
   function leaveCart(e) {

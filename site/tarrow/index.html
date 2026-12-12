@@ -482,6 +482,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   box-shadow: -12px 0 40px rgba(37, 41, 52, .12);
 }
 .cart-drawer.open { transform: translateX(0); }
+.cart-drawer.open.settled { transform: none; }
 .cart-shade[hidden], .cart-drawer[hidden] { display: none; }
 .cart-head {
   display: flex;
@@ -597,11 +598,17 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
+.cart-screen.open.settled {
+  transform: none;
+  will-change: auto;
+}
 .cart-screen iframe {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
   background: #f7f6f4;
+  touch-action: pan-y;
 }
 @media (prefers-reduced-motion: reduce) {
   .cart-shade, .cart-drawer, .cart-screen, .app.cart-motion { transition: none; }
@@ -2048,10 +2055,17 @@ body.settled .count {
       cartDrawer.classList.add("open");
       fitCartShots();
     };
-    if (reduced) show();
-    else requestAnimationFrame(show);
+    if (reduced) {
+      show();
+      cartDrawer.classList.add("settled");
+    } else requestAnimationFrame(show);
     document.getElementById("cart-x").focus();
   }
+
+  cartDrawer.addEventListener("transitionend", (e) => {
+    if (e.target !== cartDrawer || e.propertyName !== "transform") return;
+    if (cartDrawer.classList.contains("open")) cartDrawer.classList.add("settled");
+  });
 
   let cartMotionTimer = 0;
 
@@ -2072,22 +2086,32 @@ body.settled .count {
   }
 
   function openMobileCart() {
+    cartScreen.classList.remove("settled");
     armCartMotion();
     app.setAttribute("aria-hidden", "true");
     if (!reduced) void cartScreen.offsetWidth;
     app.classList.add("cart-away");
     cartScreen.classList.add("open");
+    if (reduced) cartScreen.classList.add("settled");
   }
 
   function closeMobileCart() {
     armCartMotion();
+    cartScreen.classList.remove("settled");
     if (!reduced) void cartScreen.offsetWidth;
     app.classList.remove("cart-away");
     cartScreen.classList.remove("open");
     settleCartMotion();
   }
 
+  cartScreen.addEventListener("transitionend", (e) => {
+    if (e.target !== cartScreen || e.propertyName !== "transform") return;
+    if (cartScreen.classList.contains("open")) cartScreen.classList.add("settled");
+  });
+
   function closeCartDrawer() {
+    cartDrawer.classList.remove("settled");
+    void cartDrawer.offsetWidth;
     cartShade.classList.remove("open");
     cartDrawer.classList.remove("open");
     window.setTimeout(() => {
