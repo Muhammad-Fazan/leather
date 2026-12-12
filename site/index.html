@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LEATHER — Timeless hide</title>
+    <meta
+      name="description"
+      content="Handcrafted wallets, bags, and jackets. Scroll the film, then choose the piece."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@340;480;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="nav__brand" href="#top">LEATHER</a>
+      <nav class="nav__links">
+        <a href="#craft">Craft</a>
+        <a href="#collection">Collection</a>
+        <a href="#atelier">Atelier</a>
+      </nav>
+      <a class="nav__shop" href="#collection">SHOP</a>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <a href="#craft">Craft</a>
+      <a href="#collection">Collection</a>
+      <a href="#atelier">Atelier</a>
+    </div>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero__stage">
+          <video
+            id="film"
+            class="hero__video"
+            src="./media/wallet-12s.mp4"
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+          <div class="hero__shade"></div>
+          <div class="hero__copy">
+            <p class="hero__kicker">SCROLL</p>
+            <h1 class="hero__title">the wallet</h1>
+            <p class="hero__line">
+              Scroll down. The film moves with you.<br />
+              Scroll up to play it back.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="piece" id="craft">
+        <img src="./media/wallet_05.png" alt="Open leather bifold" />
+        <div class="piece__shade"></div>
+        <div class="piece__copy">
+          <p>01 · Wallets</p>
+          <h2>The bifold</h2>
+          <p class="piece__text">Opens in your hand. Room for cards, cash, and the rest of the day.</p>
+          <p class="piece__price">From $148</p>
+        </div>
+      </section>
+
+      <section class="piece piece--bag">
+        <img src="./media/bag_carry.jpg" alt="Cognac leather bag" />
+        <div class="piece__shade"></div>
+        <div class="piece__copy">
+          <p>02 · Bags</p>
+          <h2>The carry</h2>
+          <p class="piece__text">Quiet leather for the commute and the weekend away.</p>
+          <p class="piece__price">From $420</p>
+        </div>
+      </section>
+
+      <section class="piece">
+        <img src="./media/jacket_rider.jpg" alt="Brown leather jacket" />
+        <div class="piece__shade"></div>
+        <div class="piece__copy">
+          <p>03 · Jackets</p>
+          <h2>The jacket</h2>
+          <p class="piece__text">Wear it in. It softens, darkens, and keeps the years with you.</p>
+          <p class="piece__price">From $680</p>
+        </div>
+      </section>
+
+      <section class="collection" id="collection">
+        <div class="collection__head">
+          <p>Signature</p>
+          <h2>The pieces</h2>
+        </div>
+        <div class="grid">
+          <article class="card" data-tilt>
+            <img src="./media/wallet_05.png" alt="" />
+            <div>
+              <h3>The bifold</h3>
+              <p>From $148</p>
+            </div>
+          </article>
+          <article class="card" data-tilt>
+            <img src="./media/bag_carry.jpg" alt="" />
+            <div>
+              <h3>The carry</h3>
+              <p>From $420</p>
+            </div>
+          </article>
+          <article class="card" data-tilt>
+            <img src="./media/jacket_rider.jpg" alt="" />
+            <div>
+              <h3>The jacket</h3>
+              <p>From $680</p>
+            </div>
+          </article>
+          <article class="card" data-tilt>
+            <img src="./media/wallet_08.png" alt="" />
+            <div>
+              <h3>The sleeve</h3>
+              <p>From $98</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="atelier" id="atelier">
+        <div class="atelier__copy">
+          <p>Atelier</p>
+          <h2>Choose the hide</h2>
+          <p class="atelier__line">Four colours. Same hand-stitch. Tap one and the piece changes.</p>
+          <div class="swatches" role="list">
+            <button type="button" class="swatch is-on" data-src="./media/card_burgundy.jpg" data-name="Burgundy" style="--swatch:#6e2430"></button>
+            <button type="button" class="swatch" data-src="./media/card_orange.jpg" data-name="Cognac" style="--swatch:#c47a3a"></button>
+            <button type="button" class="swatch" data-src="./media/card_forest.jpg" data-name="Forest" style="--swatch:#1f4a34"></button>
+            <button type="button" class="swatch" data-src="./media/card_sky.jpg" data-name="Sky" style="--swatch:#7f97a8"></button>
+          </div>
+          <p class="atelier__name" id="hide-name">Burgundy</p>
+        </div>
+        <figure class="atelier__preview">
+          <img id="hide" src="./media/card_burgundy.jpg" alt="Burgundy leather card" />
+        </figure>
+      </section>
+
+      <footer class="foot">
+        <p class="foot__brand">LEATHER</p>
+        <p>Scroll the film. Then keep the piece.</p>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
