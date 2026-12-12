@@ -69,6 +69,11 @@ svg { display: block; }
   background: #CAC2B6;
   overflow: hidden;
 }
+.app.cart-motion {
+  transition: transform .62s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+}
+.app.cart-away { transform: translate3d(100%, 0, 0); }
 .stage { grid-column: 2; grid-row: 1; }
 .panel { grid-column: 1; grid-row: 1; }
 .app[data-layout="stacked"] {
@@ -581,8 +586,12 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   z-index: 100;
   background: #f7f6f4;
   transform: translate3d(-100%, 0, 0);
-  transition: transform .52s cubic-bezier(.22, .8, .2, 1);
   pointer-events: none;
+  overflow: hidden;
+}
+.cart-screen.cart-motion {
+  transition: transform .62s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
 }
 .cart-screen.open {
   transform: translate3d(0, 0, 0);
@@ -595,7 +604,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   background: #f7f6f4;
 }
 @media (prefers-reduced-motion: reduce) {
-  .cart-shade, .cart-drawer, .cart-screen { transition: none; }
+  .cart-shade, .cart-drawer, .cart-screen, .app.cart-motion { transition: none; }
 }
 @media (max-width: 540px), (max-aspect-ratio: 1.15) {
   .viewer { grid-template-columns: 1fr; grid-template-rows: minmax(0, 46%) minmax(0, 54%); }
@@ -2044,14 +2053,38 @@ body.settled .count {
     document.getElementById("cart-x").focus();
   }
 
+  let cartMotionTimer = 0;
+
+  function armCartMotion() {
+    window.clearTimeout(cartMotionTimer);
+    app.classList.add("cart-motion");
+    cartScreen.classList.add("cart-motion");
+  }
+
+  function settleCartMotion() {
+    window.clearTimeout(cartMotionTimer);
+    cartMotionTimer = window.setTimeout(() => {
+      if (cartScreen.classList.contains("open")) return;
+      app.classList.remove("cart-motion", "cart-away");
+      cartScreen.classList.remove("cart-motion");
+      app.removeAttribute("aria-hidden");
+    }, reduced ? 0 : 680);
+  }
+
   function openMobileCart() {
-    const show = () => cartScreen.classList.add("open");
-    if (reduced) show();
-    else requestAnimationFrame(show);
+    armCartMotion();
+    app.setAttribute("aria-hidden", "true");
+    if (!reduced) void cartScreen.offsetWidth;
+    app.classList.add("cart-away");
+    cartScreen.classList.add("open");
   }
 
   function closeMobileCart() {
+    armCartMotion();
+    if (!reduced) void cartScreen.offsetWidth;
+    app.classList.remove("cart-away");
     cartScreen.classList.remove("open");
+    settleCartMotion();
   }
 
   function closeCartDrawer() {

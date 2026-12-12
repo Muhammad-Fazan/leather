@@ -30,14 +30,14 @@ body {
   background: #f7f6f4;
   color: #1c1c1c;
   font-family: Manrope, system-ui, sans-serif;
-  animation: cart-in .52s cubic-bezier(.22, .8, .2, 1);
+  animation: cart-in .62s cubic-bezier(.22, .61, .36, 1);
 }
 @keyframes cart-in {
   from { transform: translate3d(-100%, 0, 0); }
   to { transform: translate3d(0, 0, 0); }
 }
 body.closing {
-  animation: cart-out .52s cubic-bezier(.22, .8, .2, 1) forwards;
+  animation: cart-out .62s cubic-bezier(.22, .61, .36, 1) forwards;
 }
 @keyframes cart-out {
   from { transform: translate3d(0, 0, 0); }
@@ -391,7 +391,7 @@ h1 {
       return;
     }
     document.body.classList.add("closing");
-    window.setTimeout(function () { location.href = "./"; }, 520);
+    window.setTimeout(function () { location.href = "./"; }, 680);
   }
 
   document.addEventListener("click", leaveCart);
