@@ -1,0 +1,35 @@
+:root {
+  /* Atmosphere — espresso leather, not flat black */
+  --bg-deep: #080605;
+  --bg: #0e0b09;
+  --bg-elevated: #161210;
+  --bg-wash: linear-gradient(
+    165deg,
+    #120e0b 0%,
+    #0a0806 42%,
+    #14100c 100%
+  );
+
+  --ink: #f2ebe3;
+  --ink-soft: #cbbba8;
+  --ink-mute: #8a7a6a;
+
+  --cognac: #c47a3a;
+  --amber: #e0a45a;
+  --line: rgba(242, 235, 227, 0.12);
+  --line-strong: rgba(242, 235, 227, 0.22);
+
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 7rem;
+
+  --header-h: 4.25rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --track-vh: 400vh;
+}

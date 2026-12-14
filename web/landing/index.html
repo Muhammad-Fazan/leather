@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LEATHER — original leather wallets, bags, and jackets. Craft revealed in motion." />
+  <title>LEATHER — Craft in Motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/header.css" />
+  <link rel="stylesheet" href="styles/scrub-stage.css" />
+  <link rel="stylesheet" href="styles/sections.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-component="site-header">
+    <a class="brand" href="/">LEATHER</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#reveal">Reveal</a>
+      <a href="#craft">Craft</a>
+      <a href="#collections">Shop</a>
+    </nav>
+    <a class="header-cta" href="#cta">Explore</a>
+  </header>
+
+  <main id="main">
+    <!-- Sticky scroll showcase: 400vh track, 100vh sticky video -->
+    <section
+      id="reveal"
+      class="scrub-track"
+      data-component="scrub-track"
+      aria-label="Wallet cinematic reveal"
+    >
+      <div class="scrub-stage">
+        <video
+          id="scrub-video"
+          class="scrub-video"
+          muted
+          playsinline
+          preload="auto"
+          src="media/wallet-12s.mp4"
+        ></video>
+
+        <div class="scrub-veil" aria-hidden="true"></div>
+
+        <!-- Scroll-linked editorial beats -->
+        <div class="scrub-overlays" data-component="scrub-overlays">
+          <article class="beat beat--intro" data-beat="intro">
+            <p class="beat-kicker">00 — ORIGIN</p>
+            <h1 class="beat-title">
+              <span class="brand-lockup">LEATHER</span>
+              <span class="beat-line">Craft, revealed.</span>
+            </h1>
+            <p class="beat-body">Scroll to open the form — every frame is the stitch.</p>
+          </article>
+
+          <article class="beat beat--mid" data-beat="mid">
+            <p class="beat-kicker">01 — ANATOMY</p>
+            <h2 class="beat-title">Compartments in light.</h2>
+            <p class="beat-body">Warm trails map the architecture of carry — pockets, folds, intention.</p>
+          </article>
+
+          <article class="beat beat--close" data-beat="close">
+            <p class="beat-kicker">02 — READY</p>
+            <h2 class="beat-title">Take it with you.</h2>
+            <p class="beat-body">Assembled. Pocketed. Built for the day ahead.</p>
+            <a class="beat-cta" href="#cta">View the collection</a>
+          </article>
+        </div>
+
+        <div class="scrub-meter" aria-hidden="true">
+          <span>SCROLL</span>
+          <div class="scrub-bar"><i id="progress-bar"></i></div>
+          <small id="progress-label">0.0s</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modular sections below — easy to extend -->
+    <section id="craft" class="section section--craft" data-component="section-craft">
+      <div class="section-inner">
+        <p class="section-kicker">Material</p>
+        <h2 class="section-title">Full-grain. Slow made.</h2>
+        <p class="section-lede">
+          Each piece starts as selected hide — cut, burnished, and finished by hand
+          so the patina deepens with every carry.
+        </p>
+      </div>
+    </section>
+
+    <section id="collections" class="section section--collections" data-component="section-collections">
+      <div class="section-inner">
+        <p class="section-kicker">Collections</p>
+        <h2 class="section-title">Wallets. Bags. Jackets.</h2>
+        <ul class="collection-list">
+          <li><a href="#cta">Wallets <span>→</span></a></li>
+          <li><a href="#cta">Bags <span>→</span></a></li>
+          <li><a href="#cta">Jackets <span>→</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="cta" class="section section--cta" data-component="section-cta">
+      <div class="section-inner">
+        <h2 class="section-title">Enter the atelier.</h2>
+        <p class="section-lede">Original leather goods — designed to age with you.</p>
+        <a class="cta-button" href="#">Shop LEATHER</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-component="site-footer">
+    <span>© LEATHER</span>
+    <span>Original leather goods</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
