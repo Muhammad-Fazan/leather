@@ -8,7 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://images.higgs.ai" crossorigin>
 <link rel="preload" as="image" href="models.webp">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@200..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@200..800&amp;family=Space+Mono&amp;display=swap">
 <style>
 @font-face {
   font-family: "Instrument Serif";
@@ -269,9 +269,11 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   white-space: nowrap;
 }
 .count {
+  font-family: "Space Mono", ui-monospace, monospace;
   font-weight: 400;
   font-size: var(--count-size);
-  letter-spacing: .14em;
+  letter-spacing: .12em;
+  text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
 }
@@ -294,7 +296,8 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   width: 100%;
   height: var(--pack-h);
   background: #D2CFCC;
-  border-radius: var(--radius);
+  border-radius: 0;
+  border: 1px solid rgba(23, 33, 51, .14);
   overflow: hidden;
 }
 .app[data-layout="stacked"] .card { display: flex; align-items: center; }
@@ -316,7 +319,33 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .app[data-layout="stacked"] .meta { flex: 1; }
 .pname { font-weight: 700; font-size: var(--name-size); line-height: 1.35; }
 .pdesc { font-weight: 400; font-size: var(--desc-size); line-height: 1.4; margin-top: var(--desc-mt); }
-.pprice { font-weight: 700; font-size: var(--price-size); line-height: 1.3; margin-top: var(--price-mt); }
+.pprice {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-weight: 400;
+  font-size: var(--price-size);
+  letter-spacing: .04em;
+  line-height: 1.3;
+  margin-top: var(--price-mt);
+}
+.look-nav {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: rgba(247, 244, 239, .94);
+  border: 1px solid rgba(23, 33, 51, .16);
+  color: #172133;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.look-nav button:hover { color: #A84B2A; }
+.look-nav span { white-space: nowrap; }
 .plus {
   position: absolute;
   z-index: 1;
@@ -715,6 +744,11 @@ body.settled .count {
       <button class="slot" type="button" data-k="4"></button>
     </div>
     <div class="pill" id="pill" aria-hidden="true"></div>
+    <div class="look-nav">
+      <button type="button" id="look-prev" aria-label="Previous look">← Prev</button>
+      <span id="look-index">Look 01 / 06</span>
+      <button type="button" id="look-next" aria-label="Next look">Next →</button>
+    </div>
   </section>
   <aside class="panel" id="panel" aria-labelledby="kit-title">
     <div class="scroller" id="scroller" tabindex="0">
@@ -1340,6 +1374,8 @@ body.settled .count {
     const prevLook = shownAnchor == null ? -2 : mod(shownAnchor, 6);
     shownAnchor = a;
     for (let i = 0; i < looks.length; i++) looks[i].slot = mod(i - a, 6);
+    const lookIndex = document.getElementById("look-index");
+    if (lookIndex) lookIndex.textContent = "Look " + String(mod(a, 6) + 1).padStart(2, "0") + " / 06";
     updateLabels();
     if (mod(a, 6) !== prevLook) requestSwap(!!user);
   }
@@ -1366,6 +1402,11 @@ body.settled .count {
     if (snapTimer) clearTimeout(snapTimer);
     snapTimer = 0;
     snapPending = false;
+  }
+
+  function turnLook(dir) {
+    if (mode === "timed" || mode === "scrub" || dragging) return;
+    beginTimed(dir === "prev" ? 5 : 1, true);
   }
 
   function beginTimed(k, user) {
@@ -1914,6 +1955,10 @@ body.settled .count {
   window.addEventListener("pointerup", endPointer);
   window.addEventListener("pointercancel", endPointer);
   stage.addEventListener("pointerleave", () => { if (!press) pointerSlot = -1; });
+  const lookNav = document.querySelector(".look-nav");
+  lookNav.addEventListener("pointerdown", (e) => e.stopPropagation());
+  document.getElementById("look-prev").addEventListener("click", () => turnLook("prev"));
+  document.getElementById("look-next").addEventListener("click", () => turnLook("next"));
   slotsEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".slot");
     if (!btn) return;
