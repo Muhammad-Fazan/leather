@@ -32,7 +32,8 @@
   src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2") format("woff2");
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html, body { min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+body.cart-lock { overflow: hidden; }
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -61,8 +62,10 @@ svg { display: block; }
   outline-offset: 3px;
 }
 .app {
-  position: fixed;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   display: grid;
   grid-template-columns: var(--panel-w, 340px) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -90,11 +93,11 @@ svg { display: block; }
   isolation: isolate;
   background: #CAC2B6;
   cursor: grab;
-  touch-action: pinch-zoom;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
 }
-.slots, .slot { touch-action: pinch-zoom; }
+.slots, .slot { touch-action: pan-y pinch-zoom; }
 body.dragging, body.dragging * { cursor: grabbing !important; }
 .plate {
   position: absolute;
@@ -346,6 +349,145 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 }
 .look-nav button:hover { color: #A84B2A; }
 .look-nav span { white-space: nowrap; }
+.story-cue {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  z-index: 28;
+  padding: 10px 14px;
+  background: rgba(247, 244, 239, .94);
+  border: 1px solid rgba(23, 33, 51, .16);
+  color: #172133;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.story-cue:hover { color: #A84B2A; }
+.app[data-layout="stacked"] .look-nav { bottom: 58px; }
+.app[data-layout="stacked"] .story-cue {
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+}
+.story { background: #F3EFE8; color: #2E3754; }
+.story-block {
+  padding: 72px 6vw 68px;
+  border-top: 1px solid rgba(23, 33, 51, .14);
+}
+.kicker {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.story h2 {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5.4vw, 76px);
+  letter-spacing: -.03em;
+  line-height: .96;
+  margin-top: 14px;
+  max-width: 16ch;
+}
+.look-list { list-style: none; padding: 36px 0 0; }
+.look-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 18px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid rgba(23, 33, 51, .14);
+  text-align: left;
+}
+.look-list li:last-child button { border-bottom: 1px solid rgba(23, 33, 51, .14); }
+.look-list button span:first-child,
+.look-list button span:last-child {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.look-list button span:nth-child(2) {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -.02em;
+}
+.look-list button.on span:nth-child(2) { font-style: italic; }
+.look-list button:hover span:nth-child(2) { color: #874839; }
+.piece-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+.piece-card { text-align: left; min-width: 0; }
+.piece-card .pack { height: 280px; background: #E4E0D8; }
+.piece-card .pname { margin-top: 12px; font-weight: 650; font-size: 15px; }
+.piece-card .pprice { margin-top: 4px; }
+.piece-card:hover .pname { color: #874839; }
+.cloth-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 40px;
+}
+.cloth-grid article {
+  padding-top: 18px;
+  border-top: 1px solid rgba(23, 33, 51, .14);
+}
+.cloth-grid .mono {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.cloth-grid h3 {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: 32px;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  margin: 12px 0;
+}
+.cloth-grid p:last-child { font-size: 15px; line-height: 1.45; max-width: 32ch; }
+.arrive { background: #2E3754; color: #F3EFE8; border-top: 0; }
+.arrive .kicker { color: #E4C4B4; }
+.promises { list-style: none; padding: 36px 0 0; max-width: 720px; }
+.promises li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(243, 239, 232, .2);
+}
+.promises li:last-child { border-bottom: 1px solid rgba(243, 239, 232, .2); }
+.promises span {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: .08em;
+  padding-top: 6px;
+}
+.promises strong { display: block; font-size: 18px; font-weight: 650; }
+.promises p { margin-top: 4px; font-size: 15px; line-height: 1.4; color: rgba(243, 239, 232, .78); }
+.back-looks {
+  margin-top: 32px;
+  padding: 14px 22px;
+  border: 1px solid rgba(243, 239, 232, .4);
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.back-looks:hover { color: #E4C4B4; }
+@media (max-width: 900px) {
+  .story-block { padding: 48px 20px 44px; }
+  .piece-grid { grid-template-columns: 1fr 1fr; }
+  .piece-card .pack { height: 220px; }
+  .cloth-grid { grid-template-columns: 1fr; }
+  .look-list button { grid-template-columns: 40px 1fr; }
+  .look-list button span:last-child { display: none; }
+}
 .plus {
   position: absolute;
   z-index: 1;
@@ -749,6 +891,7 @@ body.settled .count {
       <span id="look-index">Look 01 / 06</span>
       <button type="button" id="look-next" aria-label="Next look">Next →</button>
     </div>
+    <button class="story-cue" id="story-cue" type="button">The line ↓</button>
   </section>
   <aside class="panel" id="panel" aria-labelledby="kit-title">
     <div class="scroller" id="scroller" tabindex="0">
@@ -762,6 +905,77 @@ body.settled .count {
   </aside>
   <div class="live" id="live" aria-live="polite"></div>
 </main>
+<div class="story">
+  <section class="story-block" id="line" aria-labelledby="line-title">
+    <p class="kicker">01 — The line</p>
+    <h2 id="line-title">Six looks, one job.</h2>
+    <ol class="look-list">
+      <li><button type="button" data-look="0"><span>01</span><span>Dock Walker</span><span>4 pieces</span></button></li>
+      <li><button type="button" data-look="1"><span>02</span><span>Brick Shift</span><span>3 pieces</span></button></li>
+      <li><button type="button" data-look="2"><span>03</span><span>Quarry Hand</span><span>4 pieces</span></button></li>
+      <li><button type="button" data-look="3"><span>04</span><span>Night Rig</span><span>3 pieces</span></button></li>
+      <li><button type="button" data-look="4"><span>05</span><span>Saddle Run</span><span>4 pieces</span></button></li>
+      <li><button type="button" data-look="5"><span>06</span><span>Kiln Break</span><span>3 pieces</span></button></li>
+    </ol>
+  </section>
+  <section class="story-block" id="pieces" aria-labelledby="pieces-title">
+    <p class="kicker">02 — Kept pieces</p>
+    <h2 id="pieces-title">What stays on.</h2>
+    <div class="piece-grid">
+      <button class="piece-card" type="button" data-piece="Saddle Leather Jacket">
+        <div class="pack"><div class="shot" data-box="1964,1368,540,496"></div></div>
+        <p class="pname">Saddle Leather Jacket</p>
+        <p class="pprice">$285</p>
+      </button>
+      <button class="piece-card" type="button" data-piece="Foreman Lace Boot">
+        <div class="pack"><div class="shot" data-box="2028,212,396,352"></div></div>
+        <p class="pname">Foreman Lace Boot</p>
+        <p class="pprice">$240</p>
+      </button>
+      <button class="piece-card" type="button" data-piece="Harbour Duck Jacket">
+        <div class="pack"><div class="shot" data-box="56,100,536,488"></div></div>
+        <p class="pname">Harbour Duck Jacket</p>
+        <p class="pprice">$165</p>
+      </button>
+      <button class="piece-card" type="button" data-piece="Kiln Chore Jacket">
+        <div class="pack"><div class="shot" data-box="2608,96,532,492"></div></div>
+        <p class="pname">Kiln Chore Jacket</p>
+        <p class="pprice">$172</p>
+      </button>
+    </div>
+  </section>
+  <section class="story-block" id="cloth" aria-labelledby="cloth-title">
+    <p class="kicker">03 — The cloth</p>
+    <h2 id="cloth-title">Built, then worn in.</h2>
+    <div class="cloth-grid">
+      <article>
+        <p class="mono">Duck</p>
+        <h3>Canvas that holds the day</h3>
+        <p>Dense cotton duck in the jackets and bibs. It creases once, then it stays.</p>
+      </article>
+      <article>
+        <p class="mono">Hide</p>
+        <h3>Leather where it scuffs</h3>
+        <p>Full-grain on the boots. Pull-up hide on the saddle jacket.</p>
+      </article>
+      <article>
+        <p class="mono">Knit</p>
+        <h3>Wool for the first hour</h3>
+        <p>Watch caps and heavy jersey, warm before the site has woken up.</p>
+      </article>
+    </div>
+  </section>
+  <section class="story-block arrive" id="arrival" aria-labelledby="arrival-title">
+    <p class="kicker">04 — Arrival</p>
+    <h2 id="arrival-title">Pay when it reaches you.</h2>
+    <ul class="promises">
+      <li><span>01</span><div><strong>Cash on delivery</strong><p>No card. You pay when the order arrives.</p></div></li>
+      <li><span>02</span><div><strong>Free shipping</strong><p>The parcel goes out on us.</p></div></li>
+      <li><span>03</span><div><strong>Sizes S–XL</strong><p>Same cut across the line. Choose it on the piece.</p></div></li>
+    </ul>
+    <button class="back-looks" id="back-looks" type="button">Back to the looks</button>
+  </section>
+</div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-name">
   <div class="viewer-photo-wrap">
     <button class="viewer-back" id="viewer-back" type="button" aria-label="Previous piece">
@@ -1223,7 +1437,10 @@ body.settled .count {
     const ey = y - 0.035 * bh;
     const ew = bw * 1.09;
     const eh = bh * 1.07;
-    const k = Math.min((aw * 0.8) / Math.max(bw, 470), (ah * 0.8) / Math.max(bh, 540));
+    const story = !!shot.closest(".story");
+    const k = story
+      ? Math.min((aw * 0.86) / ew, (ah * 0.86) / eh)
+      : Math.min((aw * 0.8) / Math.max(bw, 470), (ah * 0.8) / Math.max(bh, 540));
     const dw = ew * k;
     const dh = eh * k;
     shot.style.width = dw + "px";
@@ -1234,7 +1451,7 @@ body.settled .count {
     shot.style.backgroundPosition = (-ex * k) + "px " + (-ey * k) + "px";
   }
   function fitAll() {
-    const shots = cards.querySelectorAll(".shot");
+    const shots = document.querySelectorAll(".cards .shot, .story .shot");
     for (let i = 0; i < shots.length; i++) fitShot(shots[i]);
   }
 
@@ -1376,6 +1593,12 @@ body.settled .count {
     for (let i = 0; i < looks.length; i++) looks[i].slot = mod(i - a, 6);
     const lookIndex = document.getElementById("look-index");
     if (lookIndex) lookIndex.textContent = "Look " + String(mod(a, 6) + 1).padStart(2, "0") + " / 06";
+    document.querySelectorAll("[data-look]").forEach((btn) => {
+      const on = +btn.dataset.look === mod(a, 6);
+      btn.classList.toggle("on", on);
+      if (on) btn.setAttribute("aria-current", "true");
+      else btn.removeAttribute("aria-current");
+    });
     updateLabels();
     if (mod(a, 6) !== prevLook) requestSwap(!!user);
   }
@@ -1957,6 +2180,26 @@ body.settled .count {
   stage.addEventListener("pointerleave", () => { if (!press) pointerSlot = -1; });
   const lookNav = document.querySelector(".look-nav");
   lookNav.addEventListener("pointerdown", (e) => e.stopPropagation());
+  const storyCue = document.getElementById("story-cue");
+  storyCue.addEventListener("pointerdown", (e) => e.stopPropagation());
+  function scrollPageTo(el) {
+    const top = el.getBoundingClientRect().top + document.scrollingElement.scrollTop;
+    document.scrollingElement.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
+  }
+  storyCue.addEventListener("click", () => scrollPageTo(document.getElementById("line")));
+  document.getElementById("back-looks").addEventListener("click", () => scrollPageTo(app));
+  document.querySelectorAll(".story .shot").forEach((shot) => {
+    shot._box = shot.dataset.box.split(",").map(Number);
+  });
+  document.querySelectorAll("[data-look]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      jumpTo(+btn.dataset.look, true);
+      scrollPageTo(app);
+    });
+  });
+  document.querySelectorAll("[data-piece]").forEach((btn) => {
+    btn.addEventListener("click", () => openViewer(btn.dataset.piece, btn));
+  });
   document.getElementById("look-prev").addEventListener("click", () => turnLook("prev"));
   document.getElementById("look-next").addEventListener("click", () => turnLook("next"));
   slotsEl.addEventListener("click", (e) => {
@@ -2007,6 +2250,8 @@ body.settled .count {
   }
 
   function openViewer(name, returnEl) {
+    const lookIndex = LOOKS.findIndex((look) => look.pieces.indexOf(name) >= 0);
+    if (lookIndex >= 0 && mod(shownAnchor || 0, 6) !== lookIndex) jumpTo(lookIndex, true);
     const pieces = pieceList();
     let i = pieces.indexOf(name);
     if (i < 0) i = 0;
@@ -2092,6 +2337,7 @@ body.settled .count {
   }
 
   function openCartDrawer() {
+    document.body.classList.add("cart-lock");
     cartShade.hidden = false;
     cartDrawer.hidden = false;
     renderCartDrawer();
@@ -2127,10 +2373,12 @@ body.settled .count {
       app.classList.remove("cart-motion", "cart-away");
       cartScreen.classList.remove("cart-motion");
       app.removeAttribute("aria-hidden");
+      document.body.classList.remove("cart-lock");
     }, reduced ? 0 : 680);
   }
 
   function openMobileCart() {
+    document.body.classList.add("cart-lock");
     cartScreen.classList.remove("settled");
     armCartMotion();
     app.setAttribute("aria-hidden", "true");
@@ -2163,6 +2411,7 @@ body.settled .count {
       if (cartDrawer.classList.contains("open")) return;
       cartShade.hidden = true;
       cartDrawer.hidden = true;
+      document.body.classList.remove("cart-lock");
       if (cartStep === "done") cartStep = "items";
     }, reduced ? 0 : 440);
   }
